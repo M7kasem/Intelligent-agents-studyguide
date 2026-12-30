@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What ADK Includes · Agent Study Guide</title>
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script src="../../assets/js/nav.js" defer></script>
+</head>
+<body>
+<div id="site-top"></div>
+<div class="site-layout">
+<aside id="topic-sidebar"></aside>
+<main>
+<div id="mobile-topics"></div>
+<nav class="topic-pager" data-pager aria-label="Topic navigation"></nav>
+<section id="adk-includes">
+<h2>6. What does ADK include?</h2>
+<p>Developers can give agents tools to search, run code or call services. ADK brings together tools, agent collaboration, evaluation and other features for building agentic applications.</p>
+
+<h3>What does that even mean?</h3>
+<div class="l3-term-cards">
+<div class="l3-term-card"><strong>Multi-agent systems</strong><p class="l3-reaction">How do the agents work together?</p><p>Specialized agents are arranged in a hierarchy.</p></div>
+<div class="l3-term-card"><strong>Prebuilt, custom and community tools</strong><p class="l3-reaction">Can agents use more tools?</p><p>Tools let agents use APIs, search, run code or call services.</p></div>
+<div class="l3-term-card"><strong>Support for evaluation</strong><p class="l3-reaction">Can we check the agents?</p><p>ADK makes evaluation easier.</p></div>
+<div class="l3-term-card"><strong>Local development UI</strong><p class="l3-reaction">What can developers see?</p><p>A local interface provides debugging tools.</p></div>
+<div class="l3-term-card"><strong>Callbacks</strong><p class="l3-reaction">Can something run during the flow?</p><p>Callbacks invoke functions at various stages of a flow.</p></div>
+<div class="l3-term-card"><strong>Session memory</strong><p class="l3-reaction">Does the agent remember?</p><p>Stateful conversations retain context. The slide also describes recall across sessions.</p></div>
+<div class="l3-term-card"><strong>Shared artifacts</strong><p class="l3-reaction">Can agents work on a document together?</p><p>Artifact storage lets agents collaborate on documents.</p></div>
+<div class="l3-term-card"><strong>Deployment to Agent Engine</strong><p class="l3-reaction">Where does the agent run?</p><p>Agent Engine provides fully managed agent infrastructure.</p></div>
+</div>
+
+<h3>A kitchen team <span class="extra-tag"><i aria-hidden="true"></i>Extra</span></h3>
+<p>Imagine the head chef sending work to kitchen stations. The stations use tools, and the team can work on a shared recipe document. A callback could write a log line just before a tool runs.</p>
+<h3>Terms in the story</h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="ADK features in the kitchen story">
+<table>
+<thead><tr><th scope="col">Term</th><th scope="col">In the story</th><th scope="col">Technical meaning (exam wording)</th></tr></thead>
+<tbody>
+<tr><td>Multi-agent systems</td><td>The head chef steers work to the kitchen stations. <span class="extra-tag"><i aria-hidden="true"></i>Extra</span></td><td>Multiple specialized agents arranged hierarchically.</td></tr>
+<tr><td>Prebuilt, custom and community tools</td><td>A kitchen station uses an oven or a knife. <span class="extra-tag"><i aria-hidden="true"></i>Extra</span></td><td>Use external APIs, search, run code and call services. Reuse tools from LangChain and CrewAI.</td></tr>
+<tr><td>Support for evaluation</td><td>The kitchen team checks how well the agent worked. <span class="extra-tag"><i aria-hidden="true"></i>Extra</span></td><td>Support for evaluation.</td></tr>
+<tr><td>Local development UI</td><td>A local kitchen screen helps developers debug the agents. <span class="extra-tag"><i aria-hidden="true"></i>Extra</span></td><td>A convenient local development UI with debugging tools.</td></tr>
+<tr><td>Callbacks</td><td>A function writes a log line just before a tool runs. <span class="extra-tag"><i aria-hidden="true"></i>Extra</span></td><td>Invoke functions at various stages of a flow.</td></tr>
+<tr><td>Session memory</td><td>You say you are allergic to nuts. Three messages later, the agent still leaves nuts out. <span class="extra-tag"><i aria-hidden="true"></i>Extra</span></td><td>Session memory for stateful conversations recalls user information across multiple sessions for long-term context, alongside short-term session State.</td></tr>
+<tr><td>Shared artifacts</td><td>Kitchen agents work on a shared recipe document. <span class="extra-tag"><i aria-hidden="true"></i>Extra</span></td><td>Shared artifacts support collaboration on documents.</td></tr>
+<tr><td>Deployment to Agent Engine</td><td>Agent Engine is the fully managed kitchen for the agents. <span class="extra-tag"><i aria-hidden="true"></i>Extra</span></td><td>Deploy to Agent Engine for fully managed agent infrastructure.</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>Technical explanation</h3>
+<p><strong>Multi-agent systems</strong> make it easier to build applications with multiple specialized agents arranged hierarchically.</p>
+<p><strong>Prebuilt, custom and community tools</strong> let agents interact with external APIs, search, run code and call services. Developers can reuse tools from LangChain and CrewAI.</p>
+<p><strong>Support for evaluation</strong> makes evaluation easier. The <strong>local development UI</strong> includes debugging tools for agents and multi-agent systems.</p>
+<p><strong>Callbacks</strong> invoke functions at various stages of a flow.</p>
+<p><strong>Session memory for stateful conversations</strong> is described on the slide as recalling user information across multiple sessions for long-term context, alongside short-term session State.</p>
+<p><strong>Shared artifacts</strong> use artifact storage to help agents collaborate on documents. <strong>Deployment to Agent Engine</strong> provides fully managed agent infrastructure.</p>
+
+<figure class="l3-figure">
+<svg class="study-svg" viewBox="0 0 340 292" role="img" aria-label="Eight ADK features: multi-agent systems, prebuilt custom and community tools, evaluation support, local development UI with debugging tools, callbacks, session memory, shared artifacts, and deployment to Agent Engine.">
+<g fill="#eff6ff" stroke="#2563eb" stroke-width="1.5">
+<rect x="4" y="4" width="160" height="64" rx="8"/><rect x="176" y="4" width="160" height="64" rx="8"/>
+<rect x="4" y="76" width="160" height="64" rx="8"/><rect x="176" y="76" width="160" height="64" rx="8"/>
+<rect x="4" y="148" width="160" height="64" rx="8"/><rect x="176" y="148" width="160" height="64" rx="8"/>
+<rect x="4" y="220" width="160" height="64" rx="8"/><rect x="176" y="220" width="160" height="64" rx="8"/>
+</g>
+<g text-anchor="middle" font-family="system-ui,sans-serif" fill="#1f2933">
+<text x="84" y="30">Multi-agent</text><text x="84" y="52">systems</text>
+<text x="256" y="30">Prebuilt, custom</text><text x="256" y="52">community tools</text>
+<text x="84" y="102">Support for</text><text x="84" y="124">evaluation</text>
+<text x="256" y="102">Local UI with</text><text x="256" y="124">debugging tools</text>
+<text x="84" y="186">Callbacks</text>
+<text x="256" y="174">Session memory</text><text x="256" y="196">stateful chats</text>
+<text x="84" y="246">Collaboration</text><text x="84" y="268">shared artifacts</text>
+<text x="256" y="246">Deploy to</text><text x="256" y="268">Agent Engine</text>
+</g>
+</svg>
+<figcaption>The eight features shown on the slide.</figcaption>
+</figure>
+
+<div class="careful"><strong>Careful</strong> <span class="extra-tag"><i aria-hidden="true"></i>Extra</span>
+<p>In ADK, session and state cover one conversation. Memory across sessions is a separate Memory service. Use the slide's wording in the exam.</p></div>
+
+<h3>Exam summary</h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="ADK features exam summary">
+<table>
+<thead><tr><th scope="col">Feature</th><th scope="col">Technical meaning</th></tr></thead>
+<tbody>
+<tr><td>Multi-agent systems</td><td>Multiple specialized agents arranged hierarchically.</td></tr>
+<tr><td>Prebuilt, custom and community tools</td><td>Use external APIs, search, run code and call services. Reuse tools from LangChain and CrewAI.</td></tr>
+<tr><td>Support for evaluation</td><td>Support for evaluation.</td></tr>
+<tr><td>Local development UI</td><td>A convenient local development UI with debugging tools.</td></tr>
+<tr><td>Callbacks</td><td>Invoke functions at various stages of a flow.</td></tr>
+<tr><td>Session memory</td><td>Session memory for stateful conversations recalls user information across multiple sessions for long-term context, alongside short-term session State.</td></tr>
+<tr><td>Shared artifacts</td><td>Shared artifacts support collaboration on documents.</td></tr>
+<tr><td>Deployment to Agent Engine</td><td>Deploy to Agent Engine for fully managed agent infrastructure.</td></tr>
+
+</tbody>
+</table>
+</div>
+
+<h3>Self-check</h3>
+<details><summary>Which ADK feature invokes functions at different stages of a flow?</summary><p>Callbacks invoke functions at various stages of a flow.</p></details>
+<details><summary>How can agents collaborate on documents?</summary><p>Shared artifacts provide artifact storage for agents to collaborate on documents.</p></details>
+<details><summary>Where can ADK be deployed for fully managed agent infrastructure?</summary><p>Agent Engine provides fully managed agent infrastructure.</p></details>
+<p class="source">Source page 21 · <a href="../../../26_IntelAg_03_.pdf">Open lecture PDF</a></p>
+</section>
+<nav class="topic-pager" data-pager aria-label="More topic navigation"></nav>
+</main>
+</div>
+</body>
+</html>

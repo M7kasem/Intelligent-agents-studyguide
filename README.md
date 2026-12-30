@@ -72,6 +72,7 @@ remain available. The website entry point is Website/index.html.
       pages/
         lecture-1/
         lecture-2/
+        lecture-3/
         lecture-4/ through lecture-8/
     26_IntelAg_*.pdf
 
@@ -82,7 +83,7 @@ remain available. The website entry point is Website/index.html.
 2. Link to the shared stylesheet with ../../assets/css/style.css and the
    navigation script with ../../assets/js/nav.js. Use relative paths for
    links to other pages and PDFs.
-3. For a topic in the shared Lecture 1 or 2 navigation, add its path and title
+3. For a topic in the shared Lecture 1, 2 or 3 navigation, add its path and title
    to siteLectures in Website/assets/js/nav.js. Paths there are relative to
    Website/. The script generates topic links and Previous/Next buttons.
 4. For the existing standalone overview pages, update their navigation and

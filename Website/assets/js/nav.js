@@ -21,6 +21,18 @@ const siteLectures = [
       ['pages/lecture-2/04-genai.html', 'Generative AI'],
       ['pages/lecture-2/05-security-example.html', 'Security Example']
     ]
+  },
+  {
+    title: 'Lecture 3',
+    topics: [
+      ['pages/lecture-3/01-rise-of-agents.html', 'The Rise of AI Agents'],
+      ['pages/lecture-3/02-where-agents-help.html', 'Where Agents Help'],
+      ['pages/lecture-3/03-abstraction.html', 'Choosing How to Build'],
+      ['pages/lecture-3/04-choosing-how-to-build.html', 'Building an Agent'],
+      ['pages/lecture-3/05-adk-multi-agent.html', 'ADK Multi-Agent Systems'],
+      ['pages/lecture-3/06-adk-includes.html', 'What ADK Includes'],
+      ['pages/lecture-3/07-review.html', 'Review']
+    ]
   }
 ];
 

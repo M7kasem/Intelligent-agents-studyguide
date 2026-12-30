@@ -154,3 +154,62 @@ nav a[aria-current="location"]{font-weight:700}
   .top-bar a{padding:12px 13px}
   #lecture-index{grid-template-columns:1fr}
 }
+
+
+.l3-term-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px}
+.l3-term-card{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#f8fafc;min-width:0;overflow-wrap:anywhere}
+.l3-term-card p:last-child{margin-bottom:0}
+.l3-reaction{font-style:italic;color:var(--muted)}
+.l3-figure{border:1px solid var(--line);border-radius:12px;padding:12px;min-width:0}
+.l3-figure svg{width:100%;max-width:420px;margin:auto}
+
+
+.l3-sort [hidden]{display:none}
+.l3-sort-actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:8px}
+.l3-sort button{font:inherit;font-weight:650;border:1px solid #64748b;border-radius:8px;padding:8px 12px;background:#fff;color:var(--ink);cursor:pointer;overflow-wrap:anywhere}
+.l3-sort button:hover:not(:disabled){background:#dbeafe}
+.l3-sort button:focus-visible,.l3-sort [tabindex]:focus-visible{outline:3px solid var(--ai);outline-offset:3px}
+.l3-sort button:disabled{opacity:.65;cursor:default}
+.l3-sort-feedback{font-weight:650}
+
+
+.l3-plot-point circle{fill:#fff;stroke:var(--ai);stroke-width:2}
+.l3-plot-point.l3-selected circle{fill:var(--ai)}
+.l3-plot-point.l3-selected text{fill:#fff}
+.l3-level-explorer input[type=range]{display:block;width:100%;accent-color:var(--ai);margin:12px 0 0}
+.l3-level-ticks{display:flex;justify-content:space-between;padding:0 5px;color:var(--muted);font-size:15px}
+.l3-level-boxes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:8px;margin:14px 0}
+.l3-level-box{font:inherit;text-align:left;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:10px;cursor:pointer;overflow-wrap:anywhere}
+.l3-level-box.l3-selected{border-color:var(--ai);background:#dbeafe;font-weight:650}
+.l3-level-box:focus-visible,.l3-level-explorer input:focus-visible{outline:3px solid var(--ai);outline-offset:3px}
+.l3-level-detail h4{margin:10px 0}
+
+
+.l3-choice-game [hidden]{display:none}
+.l3-choice-game fieldset{border:1px solid var(--line);border-radius:9px;margin:10px 0;padding:10px 12px;min-width:0}
+.l3-choice-game legend{font-weight:650;overflow-wrap:anywhere}
+.l3-choice-game label{display:inline-flex;align-items:center;gap:6px;margin-right:16px;cursor:pointer}
+.l3-choice-game input{accent-color:var(--ai)}
+.l3-choice-actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.l3-choice-actions button{font:inherit;font-weight:650;border:1px solid #64748b;border-radius:8px;background:#fff;color:var(--ink);padding:8px 12px;cursor:pointer}
+.l3-choice-actions button:disabled{opacity:.55;cursor:default}
+.l3-choice-actions button:focus-visible,.l3-choice-game input:focus-visible{outline:3px solid var(--ai);outline-offset:3px}
+.l3-choice-result{background:#dcfce7;border-radius:9px;padding:12px 14px;overflow-wrap:anywhere}
+.l3-choice-result p:last-child{margin-bottom:0}
+
+
+.l3-sort [hidden]{display:none}
+
+
+.l3-cheat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:10px}
+.l3-cheat-grid .l3-term-card p{font-size:15px;line-height:1.45;margin:.4em 0 0}
+.l3-review-quiz [hidden]{display:none}
+.l3-quiz-item{margin:14px 0}
+.l3-quiz-item fieldset{border:1px solid var(--line);border-radius:10px;padding:12px;min-width:0}
+.l3-quiz-item legend{font-weight:700;overflow-wrap:anywhere}
+.l3-quiz-option{display:flex;align-items:baseline;gap:8px;padding:5px 2px;cursor:pointer;overflow-wrap:anywhere}
+.l3-quiz-option input{accent-color:var(--ai);flex:none}
+.l3-quiz-feedback{background:#eff6ff;border-left:4px solid var(--ai);padding:9px 12px;margin-top:6px;border-radius:0 8px 8px 0}
+.l3-quiz-feedback p{margin:.3em 0 0}
+.l3-review-actions button{font:inherit;font-weight:650;border:1px solid #64748b;border-radius:8px;padding:8px 14px;background:#fff;color:var(--ink);cursor:pointer}
+.l3-review-actions button:focus-visible,.l3-quiz-option input:focus-visible{outline:3px solid var(--ai);outline-offset:3px}

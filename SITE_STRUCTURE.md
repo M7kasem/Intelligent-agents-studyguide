@@ -37,6 +37,14 @@ Intelligent agents study guide/
         │   ├── 03-guardrails.html
         │   ├── 04-genai.html
         │   └── 05-security-example.html
+        ├── lecture-3/
+        │   ├── 01-rise-of-agents.html
+        │   ├── 02-where-agents-help.html
+        │   ├── 03-abstraction.html
+        │   ├── 04-choosing-how-to-build.html
+        │   ├── 05-adk-multi-agent.html
+        │   ├── 06-adk-includes.html
+        │   └── 07-review.html
         ├── lecture-4/01-overview.html
         ├── lecture-5/01-overview.html
         ├── lecture-6/01-overview.html
@@ -46,9 +54,9 @@ Intelligent agents study guide/
 
 ### What each part does
 
-- **Website/index.html** is the homepage. It lists Lecture 1 and 2 topics and links to the other lecture overviews.
+- **Website/index.html** is the homepage. It lists Lecture 1, 2 and 3 topics and links to the other lecture overviews.
 - **assets/css/style.css** controls shared typography, colors, cards, navigation, tables and responsive layouts.
-- **assets/js/nav.js** stores the Lecture 1 and 2 topic lists and generates navigation, including Previous and Next buttons.
+- **assets/js/nav.js** stores the Lecture 1, 2 and 3 topic lists and generates navigation, including Previous and Next buttons.
 - **pages/lecture-N/** contains the HTML pages for each lecture. Numbered filenames establish the reading order.
 - **Lecture PDFs** are the original source materials, stored at the project root.
 - **README.md** documents the project and how to add pages.
@@ -60,10 +68,10 @@ The design is inspired by W3Schools, with a clean educational layout and a focus
 
 ### Navigation
 
-- A dark navy top bar provides Home, Lecture 1 and Lecture 2 links.
+- A dark navy top bar provides Home, Lecture 1, Lecture 2 and Lecture 3 links.
 - A light gray sidebar lists the current lecture's topics.
 - The current topic is highlighted in blue.
-- Previous and Next buttons appear above and below each Lecture 1 and 2 topic.
+- Previous and Next buttons appear above and below each Lecture 1, 2 and 3 topic.
 - On phones, the sidebar becomes a collapsible **Topics** menu.
 
 Lectures 4–8 currently use their original standalone overview layouts.
@@ -107,6 +115,6 @@ The core website works offline using relative paths. It requires no framework, p
 
 1. Create a numbered HTML file in the appropriate `Website/pages/lecture-N/` folder.
 2. Link to `../../assets/css/style.css` and `../../assets/js/nav.js` where the shared layout is used.
-3. For a Lecture 1 or 2 topic, add its path and title to `siteLectures` in `nav.js`. Paths there are relative to `Website/`.
+3. For a Lecture 1, 2 or 3 topic, add its path and title to `siteLectures` in `nav.js`. Paths there are relative to `Website/`.
 4. Follow the existing headings, cards, tables and diagram styles.
 5. For a standalone lecture overview, update the homepage card and its navigation as needed.
