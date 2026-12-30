@@ -76,15 +76,15 @@ remain available. The website entry point is Website/index.html.
         lecture-4/ through lecture-8/
     26_IntelAg_*.pdf
 
-### Adding a topic
+### Navigation and new pages
 
-1. Put the HTML file in Website/pages/lecture-N/, using a numbered name such as
-   02-topic-name.html. Create the lecture folder only when it has content.
-2. Link to the shared stylesheet with ../../assets/css/style.css and the
-   navigation script with ../../assets/js/nav.js. Use relative paths for
-   links to other pages and PDFs.
-3. For a topic in the shared Lecture 1, 2 or 3 navigation, add its path and title
-   to siteLectures in Website/assets/js/nav.js. Paths there are relative to
-   Website/. The script generates topic links and Previous/Next buttons.
-4. For the existing standalone overview pages, update their navigation and
-   the index card when adding another lecture. Check the page locally.
+1. Copy templates/lecture-page.html to Website/pages/lecture-N/ with a
+   numbered filename. Its asset paths are relative to that destination.
+2. Add the page path and title to the lecture's topics array in
+   Website/assets/js/lectures.js, in reading order. For a new lecture,
+   add a lecture object there and update the noscript links in
+   Website/index.html to match the first page of each lecture.
+3. Keep the table of contents links in sync with the section IDs.
+   The shared nav.js builds the menus and Previous/Next links.
+4. From the repository root, run python check_site.py to check links,
+   anchors, IDs and the lecture list.
