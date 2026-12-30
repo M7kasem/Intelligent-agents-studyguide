@@ -1,3 +1,12 @@
 
 .tag_tmp/
 .history/
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/
+.vs/
+*.swp
+*.swo
+*~

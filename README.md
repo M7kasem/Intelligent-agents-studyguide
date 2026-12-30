@@ -54,3 +54,36 @@
 <!-- - Our lectures on Dec 7th in the two courses will be postponed. -->
 
 
+
+
+## Study guide website
+
+Open Website/index.html in a browser. The site works offline without a build step.
+For GitHub Pages, publish the repository so the PDF links at the project root
+remain available. The website entry point is Website/index.html.
+
+### Folder structure
+
+    Website/
+      index.html
+      assets/
+        css/style.css
+        js/nav.js
+      pages/
+        lecture-1/
+        lecture-2/
+        lecture-4/ through lecture-8/
+    26_IntelAg_*.pdf
+
+### Adding a topic
+
+1. Put the HTML file in Website/pages/lecture-N/, using a numbered name such as
+   02-topic-name.html. Create the lecture folder only when it has content.
+2. Link to the shared stylesheet with ../../assets/css/style.css and the
+   navigation script with ../../assets/js/nav.js. Use relative paths for
+   links to other pages and PDFs.
+3. For a topic in the shared Lecture 1 or 2 navigation, add its path and title
+   to siteLectures in Website/assets/js/nav.js. Paths there are relative to
+   Website/. The script generates topic links and Previous/Next buttons.
+4. For the existing standalone overview pages, update their navigation and
+   the index card when adding another lecture. Check the page locally.

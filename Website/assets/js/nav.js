@@ -1,29 +1,40 @@
+const siteRoot = new URL('../../', document.currentScript.src);
+
 const siteLectures = [
   {
     title: 'Lecture 1',
     topics: [
-      ['l1-01-agents.html', 'AI Agents Example'],
-      ['l1-02-ai-ml.html', 'AI & ML'],
-      ['l1-03-types-ml.html', 'Types of ML'],
-      ['l1-04-neural-networks.html', 'Neural Networks'],
-      ['l1-05-parameters-bias.html', 'Parameters & Bias'],
-      ['l1-06-genai.html', 'Generative AI']
+      ['pages/lecture-1/01-agents.html', 'AI Agents Example'],
+      ['pages/lecture-1/02-ai-ml.html', 'AI & ML'],
+      ['pages/lecture-1/03-types-ml.html', 'Types of ML'],
+      ['pages/lecture-1/04-neural-networks.html', 'Neural Networks'],
+      ['pages/lecture-1/05-parameters-bias.html', 'Parameters & Bias'],
+      ['pages/lecture-1/06-genai.html', 'Generative AI']
     ]
   },
   {
     title: 'Lecture 2',
     topics: [
-      ['l2-01-agent-definitions.html', 'Agent Definitions'],
-      ['l2-02-agent-parts.html', 'Agent Parts'],
-      ['l2-03-guardrails.html', 'Guardrails'],
-      ['l2-04-genai.html', 'Generative AI'],
-      ['l2-05-security-example.html', 'Security Example']
+      ['pages/lecture-2/01-agent-definitions.html', 'Agent Definitions'],
+      ['pages/lecture-2/02-agent-parts.html', 'Agent Parts'],
+      ['pages/lecture-2/03-guardrails.html', 'Guardrails'],
+      ['pages/lecture-2/04-genai.html', 'Generative AI'],
+      ['pages/lecture-2/05-security-example.html', 'Security Example']
     ]
   }
 ];
 
 document.addEventListener('DOMContentLoaded', () => {
-  const page = location.pathname.split('/').pop() || 'index.html';
+  const page = location.pathname.slice(siteRoot.pathname.length) || 'index.html';
+  function relativeToPage(target) {
+    const from = page.split('/').slice(0, -1);
+    const to = target.split('/');
+    while (from.length && to.length && from[0] === to[0]) {
+      from.shift();
+      to.shift();
+    }
+    return '../'.repeat(from.length) + to.join('/');
+  }
   const lectureIndex = siteLectures.findIndex(lecture => lecture.topics.some(([file]) => file === page));
   const allTopics = siteLectures.flatMap(lecture => lecture.topics);
   const position = allTopics.findIndex(([file]) => file === page);
@@ -33,13 +44,13 @@ document.addEventListener('DOMContentLoaded', () => {
     nav.className = 'top-bar';
     nav.setAttribute('aria-label', 'Main navigation');
     const home = document.createElement('a');
-    home.href = 'index.html';
+    home.href = relativeToPage('index.html');
     home.textContent = 'Home';
     if (page === 'index.html') home.setAttribute('aria-current', 'page');
     nav.append(home);
     siteLectures.forEach((lecture, index) => {
       const link = document.createElement('a');
-      link.href = lecture.topics[0][0];
+      link.href = relativeToPage(lecture.topics[0][0]);
       link.textContent = lecture.title;
       if (index === lectureIndex) link.setAttribute('aria-current', 'true');
       nav.append(link);
@@ -52,7 +63,7 @@ document.addEventListener('DOMContentLoaded', () => {
     lecture.topics.forEach(([file, title]) => {
       const item = document.createElement('li');
       const link = document.createElement('a');
-      link.href = file;
+      link.href = relativeToPage(file);
       link.textContent = title;
       if (file === page) link.setAttribute('aria-current', 'page');
       item.append(link);
@@ -87,7 +98,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const element = document.createElement(topic ? 'a' : 'span');
       element.textContent = label;
       if (topic) {
-        element.href = topic[0];
+        element.href = relativeToPage(topic[0]);
         element.title = topic[1];
       } else {
         element.setAttribute('aria-disabled', 'true');
