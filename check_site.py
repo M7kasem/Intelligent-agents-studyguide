@@ -74,7 +74,19 @@ def main():
 
 
 def check_noscript(issues, source):
-    pass
+    lectures = re.findall(r"title:\s*'([^']+)',\s*topics:\s*\[\s*\['(pages/[^']+)'", source)
+    home = (SITE / "index.html").read_text(encoding="utf-8")
+    blocks = re.findall(r"<noscript>(.*?)</noscript>", home, re.S | re.I)
+    if len(blocks) != 1:
+        issues.append("Home page must have one noscript lecture list")
+        return
+    parser = PageParser()
+    parser.feed(blocks[0])
+    expected = [path for _, path in lectures]
+    if parser.links != expected:
+        issues.append("Home noscript links do not match lectures.js")
+    if len(lectures) != 8:
+        issues.append("Expected eight lectures in lectures.js")
 
 
 if __name__ == "__main__":
