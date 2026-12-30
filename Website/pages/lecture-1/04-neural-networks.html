@@ -27,51 +27,7 @@
 </div>
 <div class="game-verdict" id="sandwich-verdict" aria-live="polite" hidden></div>
 </div>
-<script>
-(() => {
-  const story = document.getElementById('sandwich-story');
-  const switches = [...story.querySelectorAll('input')];
-  const verdict = document.getElementById('sandwich-verdict');
-  const answers = ['Is it late at night?', 'Is today a free day?', "Do I feel like I'm fainting?"];
-  function scoreNow() {
-    return switches.reduce((sum,s) => sum + Number(s.dataset.weight)*Number(s.checked), -1);
-  }
-  function update() {
-    const bits = switches.map(s => Number(s.checked));
-    const score = scoreNow();
-    document.getElementById('sandwich-calculation').textContent =
-      '(-2×'+bits[0]+') + (4×'+bits[1]+') + (6×'+bits[2]+') - 1 = '+score;
-    verdict.hidden = true;
-    verdict.replaceChildren();
-  }
-  switches.forEach(s => s.addEventListener('change', update));
-  document.getElementById('sandwich-decide').addEventListener('click', () => {
-    const score = scoreNow();
-    const on = switches.map((s,i) => ({s,i})).filter(x => x.s.checked);
-    const biggest = on.sort((a,b) => Math.abs(Number(b.s.dataset.weight))-Math.abs(Number(a.s.dataset.weight)))[0];
-    verdict.classList.toggle('make', score > 0);
-    const lines = [
-      score > 0 ? 'Final decision: Make the sandwich.' : 'Final decision: Not now.',
-      score > 0 ? 'Score '+score+' is above 0' : 'Score '+score+' is not above 0',
-      'Biggest influence: '+(biggest ? answers[biggest.i] : 'Only your starting lean (bias)'),
-      'This last step is the activation function turning a number into a decision.'
-    ];
-    if (switches[2].checked) lines.push("If you actually feel faint, eat now and tell someone if it doesn't pass.");
-    verdict.replaceChildren(...lines.map((line,i) => {
-      const p = document.createElement('p');
-      if (i === 0) { const strong = document.createElement('strong'); strong.textContent = line; p.append(strong); }
-      else p.textContent = line;
-      return p;
-    }));
-    verdict.hidden = false;
-  });
-  document.getElementById('sandwich-reset').addEventListener('click', () => {
-    switches.forEach(s => { s.checked = false; });
-    update();
-  });
-  update();
-})();
-</script>
+<script src="../../assets/js/sandwich.js"></script>
 <h3>NOW THE SCARY WORDS</h3>
 <p>The third column is exam material, even though the sandwich story is extra.</p>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Terms in the sandwich story">
@@ -146,33 +102,4 @@
 <tr><td>Semi-supervised learning</td><td>Uses a small amount of labeled data and a large amount of unlabeled data in the lecture’s example.</td></tr>
 </tbody></table></div>
 <p class="source">Source pages 18–23.</p>
-</section><script>
-const activationFunctions = {
-  relu: {fn: x => Math.max(0,x), lo:0, hi:5, ticks:[0,2.5,5], color:'#c2410c'},
-  sigmoid: {fn: x => 1/(1+Math.exp(-x)), lo:0, hi:1, ticks:[0,0.5,1], color:'#0f766e'},
-  tanh: {fn: x => Math.tanh(x), lo:-1, hi:1, ticks:[-1,0,1], color:'#7c3aed'}
-};
-document.querySelectorAll('.activation').forEach(svg => {
-  const cfg = activationFunctions[svg.dataset.fn];
-  const X = x => 42 + (x+5)*26;
-  const Y = y => 162 - (y-cfg.lo)/(cfg.hi-cfg.lo)*146;
-  let drawing = '';
-  cfg.ticks.forEach(y => {
-    const py = Y(y);
-    drawing += '<path d="M42 '+py+' H302" stroke="#d9e2ec"/>';
-    drawing += '<text x="35" y="'+(py+6)+'" text-anchor="end" font-size="18">'+y+'</text>';
-  });
-  drawing += '<path d="M42 12 V162 H304 M'+X(0)+' 12 V162" fill="none" stroke="#64748b" stroke-width="1.5"/>';
-  [-5,0,5].forEach(x => {
-    drawing += '<text x="'+X(x)+'" y="190" text-anchor="middle" font-size="18">'+x+'</text>';
-  });
-  let points = '';
-  for (let i=0;i<=200;i++) {
-    const x=-5+i/20, y=cfg.fn(x);
-    points += (i ? ' L' : 'M')+X(x).toFixed(2)+' '+Y(y).toFixed(2);
-  }
-  drawing += '<path d="'+points+'" fill="none" stroke="'+cfg.color+'" stroke-width="3" stroke-linejoin="round"/>';
-  svg.innerHTML = drawing;
-});
-
-</script><nav class="topic-pager" data-pager aria-label="More topic navigation"></nav></main></div></body></html>
+</section><script src="../../assets/js/activation-graphs.js"></script><nav class="topic-pager" data-pager aria-label="More topic navigation"></nav></main></div></body></html>
