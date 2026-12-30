@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Neural Networks · Agent Study Guide</title><link rel="stylesheet" href="style.css"><script src="nav.js" defer></script></head><body><div id="site-top"></div><div class="site-layout"><aside id="topic-sidebar"></aside><main><div id="mobile-topics"></div><nav class="topic-pager" data-pager aria-label="Topic navigation"></nav><p class="extra-key"><span class="extra-tag"><i aria-hidden="true"></i>Extra</span> = not in the lecture, optional</p><section id="networks">
+<h2>4. Neural networks and the perceptron</h2>
+<div class="nn-opening">
+
+<p>An Artificial Neural Network (ANN) is a type of machine learning model loosely inspired by the brain. It is made of many small decision-makers connected in layers. Each one takes some information, decides how much each piece matters, and passes its result on. By learning from examples, the network gets better at deciding what matters.</p>
+<h3>Hmm...... and that means what exactly?</h3>
+<div class="term-cards">
+<div class="term-card"><strong>Weight</strong><p>Like shaming?</p></div>
+<div class="term-card"><strong>Bias</strong><p>My neuron has opinions?</p></div>
+<div class="term-card"><strong>Weighted sum</strong><p>Math. I knew it.</p></div>
+<div class="term-card"><strong>Activation function</strong><p>Do I press a button?</p></div>
+<div class="term-card"><strong>Perceptron</strong><p>Megatron's cousin?</p></div>
+<div class="term-card"><strong>Semi-supervised learning</strong><p>Does the developer leave halfway?</p></div>
+</div>
+<h3>Should I make a sandwich? <span class="extra-tag"><i aria-hidden="true"></i>Extra</span></h3>
+<div class="sandwich" id="sandwich-story">
+
+<p>Starting lean: −1. A score above 0 means make the sandwich. Each switch is off for no and on for yes.</p>
+<label class="switch-row"><span>Is it late at night? <strong>−2</strong></span><input type="checkbox" role="switch" data-weight="-2"></label>
+<label class="switch-row"><span>Is today a free day? <strong>+4</strong><br><small>No means a normal diet day.</small></span><input type="checkbox" role="switch" data-weight="4"></label>
+<label class="switch-row"><span>Do I feel like I'm fainting? <strong>+6</strong></span><input type="checkbox" role="switch" data-weight="6"></label>
+<p class="formula" id="sandwich-calculation">(-2×0) + (4×0) + (6×0) - 1 = -1</p>
+<div class="game-actions">
+<button type="button" id="sandwich-decide">Make the final decision</button>
+<button type="button" id="sandwich-reset">Reset</button>
+</div>
+<div class="game-verdict" id="sandwich-verdict" aria-live="polite" hidden></div>
+</div>
+<script>
+(() => {
+  const story = document.getElementById('sandwich-story');
+  const switches = [...story.querySelectorAll('input')];
+  const verdict = document.getElementById('sandwich-verdict');
+  const answers = ['Is it late at night?', 'Is today a free day?', "Do I feel like I'm fainting?"];
+  function scoreNow() {
+    return switches.reduce((sum,s) => sum + Number(s.dataset.weight)*Number(s.checked), -1);
+  }
+  function update() {
+    const bits = switches.map(s => Number(s.checked));
+    const score = scoreNow();
+    document.getElementById('sandwich-calculation').textContent =
+      '(-2×'+bits[0]+') + (4×'+bits[1]+') + (6×'+bits[2]+') - 1 = '+score;
+    verdict.hidden = true;
+    verdict.replaceChildren();
+  }
+  switches.forEach(s => s.addEventListener('change', update));
+  document.getElementById('sandwich-decide').addEventListener('click', () => {
+    const score = scoreNow();
+    const on = switches.map((s,i) => ({s,i})).filter(x => x.s.checked);
+    const biggest = on.sort((a,b) => Math.abs(Number(b.s.dataset.weight))-Math.abs(Number(a.s.dataset.weight)))[0];
+    verdict.classList.toggle('make', score > 0);
+    const lines = [
+      score > 0 ? 'Final decision: Make the sandwich.' : 'Final decision: Not now.',
+      score > 0 ? 'Score '+score+' is above 0' : 'Score '+score+' is not above 0',
+      'Biggest influence: '+(biggest ? answers[biggest.i] : 'Only your starting lean (bias)'),
+      'This last step is the activation function turning a number into a decision.'
+    ];
+    if (switches[2].checked) lines.push("If you actually feel faint, eat now and tell someone if it doesn't pass.");
+    verdict.replaceChildren(...lines.map((line,i) => {
+      const p = document.createElement('p');
+      if (i === 0) { const strong = document.createElement('strong'); strong.textContent = line; p.append(strong); }
+      else p.textContent = line;
+      return p;
+    }));
+    verdict.hidden = false;
+  });
+  document.getElementById('sandwich-reset').addEventListener('click', () => {
+    switches.forEach(s => { s.checked = false; });
+    update();
+  });
+  update();
+})();
+</script>
+<h3>NOW THE SCARY WORDS</h3>
+<p>The third column is exam material, even though the sandwich story is extra.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Terms in the sandwich story">
+<table><thead><tr><th>Term</th><th>In the sandwich story</th><th>Technical meaning (exam wording)</th></tr></thead><tbody>
+<tr><td>Input</td><td>Your three yes/no answers.</td><td>A feature value (x) fed into a neuron, or the output of a previous neuron.</td></tr>
+<tr><td>Weight</td><td>How much each answer pushes you toward or away from the sandwich.</td><td>A learned parameter (w) that measures the importance of an input.</td></tr>
+<tr><td>Bias</td><td>Your starting lean before answering anything.</td><td>A learned parameter (b) that shifts the activation function left or right.</td></tr>
+<tr><td>Weighted sum</td><td>Each answer times its weight, added together. Then add the bias.</td><td>z = w<sub>1</sub>x<sub>1</sub> + w<sub>2</sub>x<sub>2</sub> + … + w<sub>n</sub>x<sub>n</sub>. The bias is then added: z + b.</td></tr>
+<tr><td>Activation function</td><td>The “above 0?” rule. Real networks use functions such as ReLU or sigmoid.</td><td>A function (f) applied to z + b that introduces non-linearity, e.g. ReLU, Sigmoid, Tanh. The sandwich's “above 0?” rule is called a step function.</td></tr>
+<tr><td>Output</td><td>Sandwich or not.</td><td>y = f(z + b). It can be the input to the next layer.</td></tr>
+<tr><td>Perceptron</td><td>The whole little decision-maker.</td><td>A single artificial neuron that takes a weighted sum, adds a bias and applies an activation function.</td></tr>
+<tr><td>Neural network</td><td>Several of these in layers, passing results to each other.</td><td>Artificial Neural Network (ANN): layers of interconnected neurons with weights, biases and activation functions.</td></tr>
+<tr><td>Semi-supervised learning</td><td>You wrote down the right choice for a few nights (labeled) and only the situations for many others (unlabeled). The model learns from both.</td><td>Training on a small amount of labeled data and a large amount of unlabeled data.</td></tr>
+</tbody></table>
+</div>
+<p>In a real network nobody picks the weights by hand. It learns them from data.</p>
+</div>
+
+<h3>The idea</h3>
+<p>A neural network passes information through connected artificial neurons. Each neuron combines weighted inputs with a bias and applies an activation function. Nonlinear activations allow layers to model complex relationships.</p>
+<h3>Key definitions</h3>
+<div class="definitions">
+<p><strong>Artificial Neural Networks</strong> “Artificial Neural Networks are a type of machine learning model inspired by the human brain.”</p>
+<p><strong>Perceptron</strong> “takes a weighted sum of its inputs, adds a bias, and then applies an activation function to produce an output.”</p>
+<p><strong>Semi-supervised learning</strong> “In semi-supervised learning, a neural network is trained on a small amount of labeled data and a large amount of unlabeled data.”</p>
+</div>
+<h3>Biological and artificial neurons</h3>
+<figure>
+<svg viewBox="0 0 340 270" class="study-svg" role="img" aria-label="Biological dendrites correspond to inputs, synapses to weights, the nucleus to computation, and the axon to output in the lecture analogy.">
+<g font-weight="700" text-anchor="middle"><text x="82" y="20">Biological</text><text x="255" y="20">Artificial</text></g>
+<g fill="none" stroke-width="3" stroke-linecap="round">
+<g stroke="#2563eb"><path d="M15 57 L44 96 M11 85 L44 96 M12 129 L44 106 M22 149 L46 112"/><path d="M12 57 L22 66 M11 85 L23 84"/></g>
+<g stroke="#0f766e"><path d="M44 96 L58 102 M44 106 L58 105 M46 112 L58 108"/></g>
+<path d="M82 105 H143" stroke="#be185d"/>
+<g stroke="#0f766e"><path d="M211 78 L241 104 M211 132 L241 108"/></g>
+<path d="M269 106 H324" stroke="#be185d"/>
+</g>
+<circle cx="70" cy="105" r="20" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/><circle cx="70" cy="105" r="8" fill="#7c3aed"/>
+<circle cx="255" cy="106" r="17" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+<g fill="#dbeafe" stroke="#2563eb" stroke-width="2"><circle cx="204" cy="72" r="8"/><circle cx="204" cy="138" r="8"/></g>
+<g text-anchor="middle"><text x="82" y="183" fill="#2563eb">Dendrites</text><text x="255" y="183" fill="#2563eb">Inputs</text>
+<text x="82" y="205" fill="#0f766e">Synapses</text><text x="255" y="205" fill="#0f766e">Weights</text>
+<text x="82" y="227" fill="#7c3aed">Nucleus</text><text x="255" y="227" fill="#7c3aed">Computation</text>
+<text x="82" y="249" fill="#be185d">Axon</text><text x="255" y="249" fill="#be185d">Output</text></g>
+</svg>
+<figcaption>The matching colors show the lecture’s analogy between parts and functions.</figcaption>
+</figure>
+<h3>Activation functions</h3>
+<p>These graphs calculate the functions for x from −5 to 5. ReLU keeps positive inputs and returns zero for negative inputs. Sigmoid and tanh produce smooth curves.</p>
+<h4>Activation graphs <span class="extra-tag"><i aria-hidden="true"></i>Extra</span></h4><div class="graph-grid">
+<figure><svg class="study-svg activation" data-fn="relu" viewBox="0 0 320 205" role="img" aria-label="ReLU activation graph"></svg><figcaption>ReLU · max(0, x)</figcaption></figure>
+<figure><svg class="study-svg activation" data-fn="sigmoid" viewBox="0 0 320 205" role="img" aria-label="Sigmoid activation graph"></svg><figcaption>Sigmoid · 1 / (1 + exp(−x))</figcaption></figure>
+<figure><svg class="study-svg activation" data-fn="tanh" viewBox="0 0 320 205" role="img" aria-label="Tanh activation graph"></svg><figcaption>Tanh · tanh(x)</figcaption></figure>
+</div>
+<noscript><p>Enable JavaScript to display the three calculated activation graphs.</p></noscript>
+<h3>Semi-supervised learning</h3>
+<div class="chain"><span>A little labeled data</span><b>+</b><span>A lot of unlabeled data</span><b>→</b><span>Training</span></div>
+<div class="careful"><strong>Careful · Page 21</strong> <span class="extra-tag"><i aria-hidden="true"></i>Extra</span><p>The lecture describes semi-supervised learning with neural networks. This learning approach can also be used with other kinds of models.</p></div>
+<h3>Cause chain</h3>
+<div class="chain"><span>No nonlinear activation</span><b>→</b><span>Each layer is linear</span><b>→</b><span>Whole network remains linear</span><b>→</b><span>Cannot learn complex curves</span></div>
+<p class="conclusion"><strong>Conclusion.</strong> Weights combine inputs, bias shifts the sum and nonlinear activations give a network greater expressive power.</p>
+<h3>Self-check</h3>
+<details><summary>Q10. What does a weight do?</summary><p>It measures the importance of an input in the weighted sum.</p></details>
+<details><summary>Q11. Why use activation functions?</summary><p>To introduce nonlinearity so the network can learn complex relationships.</p></details>
+<details><summary>Q12. Can 100 layers with no activation learn a curve?</summary><p>No. The combined result is still linear in the lecture’s simplified description.</p></details>
+<h3>Exam summary</h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Neural networks exam summary">
+<table><thead><tr><th>Concept</th><th>Key fact</th></tr></thead><tbody>
+<tr><td>Weight</td><td>Measures the importance of an input.</td></tr>
+<tr><td>Bias</td><td>Is added to the weighted sum.</td></tr>
+<tr><td>Activation</td><td>Introduces nonlinearity into the network.</td></tr>
+<tr><td>Semi-supervised learning</td><td>Uses a small amount of labeled data and a large amount of unlabeled data in the lecture’s example.</td></tr>
+</tbody></table></div>
+<p class="source">Source pages 18–23.</p>
+</section><script>
+const activationFunctions = {
+  relu: {fn: x => Math.max(0,x), lo:0, hi:5, ticks:[0,2.5,5], color:'#c2410c'},
+  sigmoid: {fn: x => 1/(1+Math.exp(-x)), lo:0, hi:1, ticks:[0,0.5,1], color:'#0f766e'},
+  tanh: {fn: x => Math.tanh(x), lo:-1, hi:1, ticks:[-1,0,1], color:'#7c3aed'}
+};
+document.querySelectorAll('.activation').forEach(svg => {
+  const cfg = activationFunctions[svg.dataset.fn];
+  const X = x => 42 + (x+5)*26;
+  const Y = y => 162 - (y-cfg.lo)/(cfg.hi-cfg.lo)*146;
+  let drawing = '';
+  cfg.ticks.forEach(y => {
+    const py = Y(y);
+    drawing += '<path d="M42 '+py+' H302" stroke="#d9e2ec"/>';
+    drawing += '<text x="35" y="'+(py+6)+'" text-anchor="end" font-size="18">'+y+'</text>';
+  });
+  drawing += '<path d="M42 12 V162 H304 M'+X(0)+' 12 V162" fill="none" stroke="#64748b" stroke-width="1.5"/>';
+  [-5,0,5].forEach(x => {
+    drawing += '<text x="'+X(x)+'" y="190" text-anchor="middle" font-size="18">'+x+'</text>';
+  });
+  let points = '';
+  for (let i=0;i<=200;i++) {
+    const x=-5+i/20, y=cfg.fn(x);
+    points += (i ? ' L' : 'M')+X(x).toFixed(2)+' '+Y(y).toFixed(2);
+  }
+  drawing += '<path d="'+points+'" fill="none" stroke="'+cfg.color+'" stroke-width="3" stroke-linejoin="round"/>';
+  svg.innerHTML = drawing;
+});
+
+</script><nav class="topic-pager" data-pager aria-label="More topic navigation"></nav></main></div></body></html>

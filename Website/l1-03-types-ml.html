@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Types of ML · Agent Study Guide</title><link rel="stylesheet" href="style.css"><script src="nav.js" defer></script></head><body><div id="site-top"></div><div class="site-layout"><aside id="topic-sidebar"></aside><main><div id="mobile-topics"></div><nav class="topic-pager" data-pager aria-label="Topic navigation"></nav><p class="extra-key"><span class="extra-tag"><i aria-hidden="true"></i>Extra</span> = not in the lecture, optional</p><section id="ml-types">
+<h2>3. Types of machine learning</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Types of machine learning, scroll horizontally on small screens">
+<table>
+<thead><tr><th>Type</th><th>Data it learns from</th><th>What it is used for</th><th>One example</th></tr></thead>
+<tbody>
+<tr><td>Supervised</td><td>Labeled data</td><td>Classification (predict a category) and regression (predict a number)</td><td>Spam filter, house price <span class="extra-tag"><i aria-hidden="true"></i>Extra</span><br></td></tr>
+<tr><td>Unsupervised</td><td>Unlabeled data</td><td>Clustering (find groups)</td><td>Grouping employees</td></tr>
+<tr><td>Reinforcement</td><td>Rewards and penalties from an environment</td><td>Learning actions by trial and error</td><td>A game-playing agent <span class="extra-tag"><i aria-hidden="true"></i>Extra</span><br></td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>The idea</h3>
+<p>Supervised learning uses labels to learn predictions. Unsupervised learning finds patterns without labels, while reinforcement learning uses feedback from actions in an environment.</p>
+<h3>Key definitions</h3>
+<div class="definitions">
+<p><strong>Labeled data</strong> “Labeled data is data that comes with a tag like a name, a type, or a number.”</p>
+<p><strong>Unlabeled data</strong> “Unlabeled data is data that comes with no tag.”</p>
+<p><strong>Reinforcement learning</strong> “A training method based on rewarding desired behaviors and/or punishing undesired ones.”</p>
+</div>
+<h3>Video overviews</h3>
+
+<div class="learning-videos">
+<figure>
+<a class="video-thumbnail" href="https://www.youtube.com/watch?v=1FZ0A1QCMWc" target="_blank" rel="noopener noreferrer" aria-label="Watch learning video 1 on YouTube (opens in a new tab)">
+<img src="https://i.ytimg.com/vi/1FZ0A1QCMWc/hqdefault.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+<span class="play-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3 L21 12 L7 21 Z" fill="currentColor"/></svg></span>
+</a>
+<figcaption><a href="https://www.youtube.com/watch?v=1FZ0A1QCMWc" target="_blank" rel="noopener noreferrer">Video 1 on YouTube ↗</a></figcaption>
+</figure>
+<figure>
+<a class="video-thumbnail" href="https://www.youtube.com/watch?v=nIgIv4IfJ6s" target="_blank" rel="noopener noreferrer" aria-label="Watch learning video 2 on YouTube (opens in a new tab)">
+<img src="https://i.ytimg.com/vi/nIgIv4IfJ6s/hqdefault.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+<span class="play-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3 L21 12 L7 21 Z" fill="currentColor"/></svg></span>
+</a>
+<figcaption><a href="https://www.youtube.com/watch?v=nIgIv4IfJ6s" target="_blank" rel="noopener noreferrer">Video 2 on YouTube ↗</a></figcaption>
+</figure>
+</div>
+<h3>Supervised learning</h3>
+<figure>
+<svg viewBox="0 0 320 250" class="study-svg" role="img" aria-label="Labeled data leads to a prediction, comparison with the true label, error, adjustment and repetition.">
+<defs><marker id="loop-arrow" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 Z" fill="#475569"/></marker></defs>
+<g class="s-node"><rect x="10" y="8" width="238" height="35" rx="8"/><rect x="10" y="58" width="238" height="35" rx="8"/><rect x="10" y="108" width="238" height="35" rx="8"/><rect x="10" y="158" width="238" height="35" rx="8"/><rect x="10" y="208" width="238" height="35" rx="8"/></g>
+<g text-anchor="middle"><text x="129" y="31">Labeled data</text><text x="129" y="81">Prediction</text><text x="129" y="131">Compare with true label</text><text x="129" y="181">Error</text><text x="129" y="231">Adjust model</text></g>
+<g class="s-arrow" marker-end="url(#loop-arrow)"><path d="M129 43 V55"/><path d="M129 93 V105"/><path d="M129 143 V155"/><path d="M129 193 V205"/><path d="M248 225 H302 V75 H251"/></g>
+<text x="286" y="145" transform="rotate(-90 286 145)" text-anchor="middle">Repeat</text>
+</svg>
+<figcaption>Training reduces the difference between predicted and actual values.</figcaption>
+</figure>
+<h3>Unsupervised learning</h3>
+<figure>
+<svg viewBox="0 0 340 270" class="study-svg scatter" role="img" aria-label="Illustrative employee scatter plot. Three circled groups show low service and low income, low service and high income, and long service and high income.">
+<g stroke="#d9e2ec"><path d="M54 20 H322 M54 68 H322 M54 116 H322 M54 164 H322 M54 212 H322"/></g>
+<path class="s-arrow" d="M54 16 V212 H325"/>
+<g text-anchor="end"><text x="48" y="25">100</text><text x="48" y="73">80</text><text x="48" y="121">60</text><text x="48" y="169">40</text><text x="48" y="217">20</text></g>
+<g text-anchor="middle"><text x="54" y="231">0</text><text x="120" y="231">5</text><text x="187" y="231">10</text><text x="254" y="231">15</text><text x="320" y="231">20</text></g>
+<text x="12" y="116" transform="rotate(-90 12 116)" text-anchor="middle">Income (thousands)</text>
+<text x="187" y="257" text-anchor="middle">Years of service</text>
+<g fill="none" stroke-width="2"><ellipse cx="75" cy="181" rx="24" ry="19" stroke="#0f766e"/><ellipse cx="88" cy="47" rx="24" ry="19" stroke="#7c3aed"/><ellipse cx="289" cy="35" rx="39" ry="22" stroke="#2563eb"/></g>
+<g fill="#0f766e"><circle cx="67.3" cy="188" r="4.5"/><circle cx="80.6" cy="176" r="4.5"/><circle cx="74" cy="193" r="4.5"/></g>
+<g fill="#7c3aed"><circle cx="80.6" cy="56" r="4.5"/><circle cx="93.9" cy="39" r="4.5"/><circle cx="87.3" cy="49" r="4.5"/></g>
+<g fill="#2563eb"><circle cx="253.5" cy="44" r="4.5"/><circle cx="293.7" cy="32" r="4.5"/><circle cx="320.2" cy="20" r="4.5"/></g>
+</svg>
+<figcaption>Example points <span class="extra-tag"><i aria-hidden="true"></i>Extra</span> illustrate the employee groups. Horizontal axis shows years of service.</figcaption>
+</figure>
+<p><strong>Years of service</strong> is the horizontal axis. The model finds similar groups. A <strong>human</strong> interprets and names the low-service, high-income group “fast track.”</p>
+<ul><li style="color:var(--ml)">Green · New employees with lower income</li><li style="color:var(--nn)">Purple · “Fast track”</li><li style="color:var(--ai)">Blue · Long-serving employees with high income</li></ul>
+<details><summary>See the example points</summary><p>New and low: (1, 30), (2, 35), (1.5, 28). Long-serving and high: (15, 90), (18, 95), (20, 100). Fast track: (2, 85), (3, 92), (2.5, 88). Each pair is years of service and income in thousands.</p></details>
+<h3>Reinforcement learning</h3>
+<figure>
+<svg viewBox="0 0 320 178" class="study-svg" role="img" aria-label="An agent takes an action in an environment. Reward or penalty and the new state return to the agent.">
+<g class="s-node"><rect x="8" y="12" width="128" height="40" rx="8"/><rect x="184" y="12" width="128" height="40" rx="8"/><rect x="61" y="114" width="198" height="49" rx="8"/></g>
+<g text-anchor="middle"><text x="72" y="38">Agent</text><text x="248" y="38">Environment</text><text x="160" y="135">Reward / penalty</text><text x="160" y="155">and new state</text><text x="160" y="75">Action</text></g>
+<g class="s-arrow" marker-end="url(#loop-arrow)"><path d="M136 32 H181"/><path d="M248 52 V88 H220 V111"/><path d="M100 114 V89 H72 V55"/></g>
+</svg>
+<figcaption>The agent learns through trial and error as feedback returns from the environment.</figcaption>
+</figure>
+<h3>Choose the learning type</h3>
+<figure>
+<svg viewBox="0 0 340 300" class="study-svg" role="img" aria-label="If labels exist, use supervised learning: categories mean classification and numbers mean regression. Without labels, learning through rewards means reinforcement; otherwise look for groups with unsupervised learning.">
+<g class="s-node"><rect x="95" y="4" width="150" height="38" rx="8"/><rect x="5" y="78" width="153" height="38" rx="8"/><rect x="182" y="78" width="153" height="38" rx="8"/>
+<rect x="26" y="145" width="132" height="54" rx="8"/><rect x="26" y="228" width="132" height="54" rx="8"/>
+<rect x="203" y="145" width="132" height="54" rx="8"/><rect x="203" y="228" width="132" height="54" rx="8"/></g>
+<g class="s-arrow"><path d="M170 42 V55 H81 V78 M170 55 H258 V78"/>
+<path d="M81 116 V129 H12 V255 H26 M12 172 H26 M258 116 V129 H189 V255 H203 M189 172 H203"/></g>
+<g text-anchor="middle"><text x="170" y="29">Have labels?</text><text x="104" y="74">Yes</text><text x="238" y="74">No</text>
+<text x="81" y="103">Supervised</text><text x="258" y="103">Rewards?</text>
+<text x="92" y="166">Category</text><text x="92" y="189">Classification</text>
+<text x="92" y="249">Number</text><text x="92" y="272">Regression</text>
+<text x="269" y="166">Yes</text><text x="269" y="189">Reinforcement</text>
+<text x="269" y="249">No</text><text x="269" y="272">Unsupervised</text></g>
+</svg>
+<figcaption>Categories lead to classification and numbers to regression. Without labels, acting for rewards suggests reinforcement learning. Looking for groups suggests unsupervised learning.</figcaption>
+</figure>
+<h3>Cause chain</h3>
+<div class="chain"><span>Available feedback</span><b>→</b><span>Choose a learning approach</span><b>→</b><span>Learn predictions, groups or actions</span></div>
+<p class="conclusion"><strong>Conclusion.</strong> The kind of feedback available helps determine the learning approach.</p>
+<h3>Self-check</h3>
+<details><summary>Q7. A model learns from past houses and their sale prices, then estimates a new house's price. Which task is this?</summary><p>Supervised regression, when training examples include prices.</p></details>
+<details><summary>Q8. Grouping customers with no labels?</summary><p>Unsupervised clustering.</p></details>
+<details><summary>Q9. Who decides a cluster means “fast track”?</summary><p>A human interprets the cluster and gives it that name.</p></details>
+<h3>Exam summary</h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Machine learning types exam summary">
+<table><thead><tr><th>Type</th><th>Key fact</th></tr></thead><tbody>
+<tr><td>Supervised</td><td>Uses labeled data for classification and regression.</td></tr>
+<tr><td>Unsupervised</td><td>Finds patterns in unlabeled data, including clusters.</td></tr>
+<tr><td>Reinforcement</td><td>Learns through actions, rewards and penalties.</td></tr>
+</tbody></table></div>
+<p class="source">Source pages 14–17. The decision guide simplifies the lecture’s categories.</p>
+</section><nav class="topic-pager" data-pager aria-label="More topic navigation"></nav></main></div></body></html>

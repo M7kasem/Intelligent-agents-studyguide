@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>AI & ML · Agent Study Guide</title><link rel="stylesheet" href="style.css"><script src="nav.js" defer></script></head><body><div id="site-top"></div><div class="site-layout"><aside id="topic-sidebar"></aside><main><div id="mobile-topics"></div><nav class="topic-pager" data-pager aria-label="Topic navigation"></nav><p class="extra-key"><span class="extra-tag"><i aria-hidden="true"></i>Extra</span> = not in the lecture, optional</p><section id="ai-ml">
+<h2>2. AI and machine learning</h2>
+<figure class="field-map"><svg class="rings" viewBox="0 0 200 200" role="img" aria-label="Nested fields: AI, ML, neural networks, deep learning and generative AI. ML is highlighted.">
+<circle cx="100" cy="100" r="97" fill="white" stroke="#2563eb" stroke-width="2"/>
+<circle cx="100" cy="114" r="76" fill="#0f766e"/>
+<circle cx="100" cy="129" r="58" fill="white" stroke="#7c3aed" stroke-width="2"/>
+<circle cx="100" cy="143" r="41" fill="white" stroke="#c2410c" stroke-width="2"/>
+<circle cx="100" cy="156" r="25" fill="white" stroke="#be185d" stroke-width="2"/>
+<g font-family="system-ui, sans-serif" font-size="16.5" font-weight="700" text-anchor="middle">
+<text x="100" y="25" fill="#2563eb">AI</text><text x="100" y="56" fill="white">ML</text>
+<text x="100" y="87" fill="#7c3aed">NN</text><text x="100" y="117" fill="#c2410c">DL</text>
+<text x="100" y="162" fill="#be185d">GenAI</text></g>
+</svg><div><ul class="legend">
+<li><i class="dot" style="--c:var(--ai)"></i>AI</li><li><i class="dot" style="--c:var(--ml)"></i>Machine Learning</li>
+<li><i class="dot" style="--c:var(--nn)"></i>Neural Networks</li><li><i class="dot" style="--c:var(--dl)"></i>Deep Learning</li>
+<li><i class="dot" style="--c:var(--gen)"></i>Generative AI</li></ul><figcaption>Machine Learning is within AI.</figcaption></div></figure>
+
+<h3>The idea</h3>
+<p>AI is the broader discipline of building computer systems that perform tasks normally requiring human intelligence. Traditional AI can use rules or expert systems, while machine learning trains a model on data to identify patterns and make predictions on new data.</p>
+<h3>Key definitions</h3>
+<div class="definitions">
+<p><strong>AI</strong> “AI is the theory and development of computer systems able to perform tasks normally requiring human intelligence.”</p>
+<p><strong>ML</strong> “A program or system that trains a model from input data.”</p>
+<p><strong>Machine learning</strong> “ML gives computers the ability to learn from data without being explicitly programmed.”</p>
+</div>
+<h3>Two ways to produce an answer</h3>
+<div class="flows">
+<figure class="flow-card">
+<h4>Traditional programming</h4>
+<div class="step" style="--c:var(--ai)">Rules + data</div>
+<svg class="down" viewBox="0 0 20 30" aria-hidden="true"><path d="M10 1 V23 M4 18 L10 26 L16 18" fill="none" stroke="#475569" stroke-width="2"/></svg>
+<div class="step" style="--c:var(--ai)">Program</div>
+<svg class="down" viewBox="0 0 20 30" aria-hidden="true"><path d="M10 1 V23 M4 18 L10 26 L16 18" fill="none" stroke="#475569" stroke-width="2"/></svg>
+<div class="step" style="--c:var(--ai)">Answers</div>
+<figcaption>People specify the rules used by the program.</figcaption>
+</figure>
+<figure class="flow-card">
+<h4>Machine Learning</h4>
+<div class="step" style="--c:var(--ml)">Data</div>
+<svg class="down" viewBox="0 0 20 30" aria-hidden="true"><path d="M10 1 V23 M4 18 L10 26 L16 18" fill="none" stroke="#475569" stroke-width="2"/></svg>
+<div class="step" style="--c:var(--ml)">Training</div>
+<svg class="down" viewBox="0 0 20 30" aria-hidden="true"><path d="M10 1 V23 M4 18 L10 26 L16 18" fill="none" stroke="#475569" stroke-width="2"/></svg>
+<div class="step" style="--c:var(--ml)">Model</div>
+<svg class="down" viewBox="0 0 20 30" aria-hidden="true"><path d="M10 1 V23 M4 18 L10 26 L16 18" fill="none" stroke="#475569" stroke-width="2"/></svg>
+<div class="step" style="--c:var(--ml)">Predictions</div>
+<figcaption>The trained model can make predictions on new data.</figcaption>
+</figure>
+</div>
+<h3>Where ML fits</h3>
+<figure>
+<svg class="tree" viewBox="0 0 340 220" role="img" aria-label="Artificial Intelligence contains Traditional AI, including rule-based and expert systems, and Machine Learning, which learns from data.">
+<rect x="4" y="4" width="332" height="212" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+<text x="170" y="30" text-anchor="middle" font-weight="700" fill="#2563eb">Artificial Intelligence</text>
+<path d="M170 40 V56 H85 V72 M170 56 H255 V72" class="arrow"/>
+<rect x="13" y="72" width="145" height="130" rx="10" fill="white" stroke="#2563eb" stroke-width="1.6"/>
+<rect x="182" y="72" width="145" height="130" rx="10" fill="#ecfdf5" stroke="#0f766e" stroke-width="1.6"/>
+<g text-anchor="middle">
+<text x="85" y="99" font-weight="700">Traditional</text><text x="85" y="125" font-weight="700">AI</text>
+<text x="85" y="153">Rules and</text><text x="85" y="181">expert systems</text>
+<text x="255" y="99" font-weight="700">Machine</text><text x="255" y="125" font-weight="700">Learning</text>
+<text x="255" y="153">Learns from</text><text x="255" y="181">data</text>
+</g></svg>
+<figcaption>The lecture groups traditional AI and ML under AI.</figcaption>
+</figure>
+<div class="careful"><strong>Careful · Page 11</strong> <span class="extra-tag"><i aria-hidden="true"></i>Extra</span>
+<p>Page 11 says humans reached AI only through ML. Page 10 also includes rule-based and expert systems within AI. Use the broader definition of AI when comparing the two approaches.</p></div>
+<h3>Cause chain</h3>
+<div class="chain"><span>Hard to write every rule</span><b>→</b><span>Learn from data</span><b>→</b><span>Predict on new data</span></div>
+<p class="conclusion"><strong>Conclusion.</strong> ML is a subfield of AI that learns patterns from data.</p>
+<h3>Self-check</h3>
+<details><summary>Q4. What is AI?</summary><p>The theory and development of computer systems that perform tasks normally needing human intelligence.</p></details>
+<details><summary>Q5. How does ML differ from explicit programming?</summary><p>It learns patterns from data.</p></details>
+<details><summary>Q6. Is a hand-written expert system ML?</summary><p>No. It is traditional AI.</p></details>
+<h3>Exam summary</h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="AI and ML exam summary">
+<table><thead><tr><th>Concept</th><th>Key fact</th></tr></thead><tbody>
+<tr><td>AI</td><td>Computer systems perform tasks normally requiring human intelligence.</td></tr>
+<tr><td>Traditional AI</td><td>Includes rule-based and expert systems.</td></tr>
+<tr><td>ML</td><td>A subfield of AI that learns patterns from data.</td></tr>
+</tbody></table></div>
+<p class="source">Source pages 6–13.</p>
+</section><nav class="topic-pager" data-pager aria-label="More topic navigation"></nav></main></div></body></html>
