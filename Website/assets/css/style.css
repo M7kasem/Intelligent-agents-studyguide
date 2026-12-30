@@ -119,7 +119,7 @@ nav a[aria-current="location"]{font-weight:700}
 .nn-opening .game-verdict.make{background:#dcfce7;color:#14532d}
 .nn-opening .game-verdict p:last-child{margin-bottom:0}
 
-.top-bar{display:flex;align-items:center;gap:4px;margin:0;padding:0 18px;background:#182b49;border:0;border-radius:0}
+.top-bar{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:0;padding:0 18px;background:#182b49;border:0;border-radius:0}
 .top-bar a{display:block;padding:14px 18px;color:#fff;text-decoration:none;font-weight:650}
 .top-bar a:hover,.top-bar a:focus-visible{background:#30496d}
 .top-bar a[aria-current]{background:#2563eb;color:#fff}
