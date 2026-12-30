@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Building an Agent · Agent Study Guide</title>
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script src="../../assets/js/lectures.js" defer></script><script src="../../assets/js/nav.js" defer></script>
+</head>
+<body>
+<div id="site-top"></div>
+<div class="site-layout">
+<aside id="topic-sidebar"></aside>
+<main>
+<div id="mobile-topics"></div>
+<nav class="topic-pager" data-pager aria-label="Topic navigation"></nav>
+<section id="building-an-agent">
+<h2>4. Building an agent</h2>
+<p>If people need to search company drives, chat and mail, the lecture points to Agentspace. The choice depends on what the agent needs to do.</p>
+
+<h3>What does that even mean?</h3>
+<div class="l3-term-cards">
+<div class="l3-term-card"><strong>Customer Engagement Suite</strong><p class="l3-reaction">Is this for talking to customers?</p><p>Its Conversational Agents can work with human support teams and existing phone and communication platforms.</p></div>
+<div class="l3-term-card"><strong>Agentspace</strong><p class="l3-reaction">Can it find things at work?</p><p>It supports internal search across company information.</p></div>
+<div class="l3-term-card"><strong>Custom solutions</strong><p class="l3-reaction">Can I build it my way?</p><p>Use basic building blocks such as Google Gen AI SDK or LangChain.</p></div>
+<div class="l3-term-card"><strong>Agent Development Kit (ADK)</strong><p class="l3-reaction">Can the agents share a conversation?</p><p>ADK helps developers build agents that communicate through conversation history and shared state.</p></div>
+<div class="l3-term-card"><strong>Agent Engine</strong><p class="l3-reaction">Who handles the resources?</p><p>It is a fully managed runtime that allocates and autoscales resources.</p></div>
+</div>
+
+<h3>Four teams choose a solution <span class="extra-tag"><i aria-hidden="true"></i>Extra</span></h3>
+<p>Imagine four teams. One needs external conversations with human support and phone platforms. One needs internal search. One wants to build from basic components. One wants agents to share conversation history and state.</p>
+<h3>Terms in the story</h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Building an agent in the story">
+<table>
+<thead><tr><th scope="col">Term</th><th scope="col">In the story</th><th scope="col">Technical meaning (exam wording)</th></tr></thead>
+<tbody>
+<tr><td>Conversational Agents</td><td>External conversations with support teams and phone platforms.</td><td>Customer Engagement Suite and its Conversational Agents support external-facing conversations.</td></tr>
+<tr><td>Agentspace</td><td>Internal search across company information.</td><td>Supports search across drives, chat, mail, ticketing platforms and databases, with AI assistant support.</td></tr>
+<tr><td>Custom solutions</td><td>Build from basic components.</td><td>Use Google Gen AI SDK or LangChain and deploy to Agent Engine.</td></tr>
+<tr><td>ADK with Agent Engine</td><td>Agents share conversation history and state.</td><td>ADK handles agent communication challenges. Agent Engine provides a fully managed runtime.</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>Need and choice</h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Agent needs and choices">
+<table>
+<thead><tr><th scope="col">Need</th><th scope="col">Choice</th></tr></thead>
+<tbody>
+<tr><td>External-facing conversational agents that integrate with human support teams and existing telephony and communication platforms</td><td>Customer Engagement Suite and its Conversational Agents</td></tr>
+<tr><td>Internal search across drives, chat, mail, ticketing platforms and databases, with AI assistant support</td><td>Agentspace</td></tr>
+<tr><td>Custom agents built from basic building blocks</td><td>Google Gen AI SDK or LangChain, deployable to Agent Engine</td></tr>
+<tr><td>Communication between agents through conversation history and shared state</td><td>Agent Development Kit with Agent Engine</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>Technical explanation</h3>
+<p><strong>Conversational Agents</strong> in Customer Engagement Suite are for external-facing conversations that integrate with human support teams and existing telephony and communication platforms.</p>
+<p><strong>Agentspace</strong> supports internal search to accelerate knowledge exchange across drives, chat, mail, ticketing platforms and databases, including AI assistant support.</p>
+<p><strong>Custom solutions</strong> can be built from the ground up using Google Gen AI SDK or LangChain. They can be deployed to Agent Engine for its managed runtime.</p>
+<p><strong>Agent Development Kit with Agent Engine</strong> supports custom development with communication through conversation history and shared state. ADK handles agent communication challenges. Agent Engine is a fully managed runtime that allocates and autoscales resources.</p>
+<p>ADK is a set of developer tools to create agents within applications. It uses a code-centric approach and requires no AI expertise.</p>
+<figure class="l3-figure">
+<svg class="study-svg" viewBox="0 0 340 230" role="img" aria-label="External support leads to Conversational Agents. Internal search leads to Agentspace. Custom building leads to Google Gen AI SDK or LangChain. Shared history and state lead to ADK with Agent Engine.">
+<g fill="#eff6ff" stroke="#2563eb">
+<rect x="4" y="4" width="130" height="48" rx="8"/><rect x="162" y="4" width="174" height="48" rx="8"/>
+<rect x="4" y="62" width="130" height="48" rx="8"/><rect x="162" y="62" width="174" height="48" rx="8"/>
+<rect x="4" y="120" width="130" height="48" rx="8"/><rect x="162" y="120" width="174" height="48" rx="8"/>
+<rect x="4" y="178" width="130" height="48" rx="8"/><rect x="162" y="178" width="174" height="48" rx="8"/>
+</g>
+<g fill="none" stroke="#475569" stroke-width="2"><path d="M134 28 H156 M134 86 H156 M134 144 H156 M134 202 H156"/></g>
+<g fill="#475569"><path d="M152 23 L160 28 L152 33 Z M152 81 L160 86 L152 91 Z M152 139 L160 144 L152 149 Z M152 197 L160 202 L152 207 Z"/></g>
+<g text-anchor="middle" font-family="system-ui,sans-serif" fill="#1f2933">
+<text x="69" y="24">External</text><text x="69" y="44">support</text>
+<text x="249" y="24">Conversational</text><text x="249" y="44">Agents</text>
+<text x="69" y="82">Internal</text><text x="69" y="102">search</text><text x="249" y="92">Agentspace</text>
+<text x="69" y="140">Custom</text><text x="69" y="160">build</text>
+<text x="249" y="140">Google Gen AI SDK</text><text x="249" y="160">or LangChain</text>
+<text x="69" y="198">Shared history</text><text x="69" y="218">and state</text>
+<text x="249" y="198">ADK with</text><text x="249" y="218">Agent Engine</text>
+</g>
+</svg>
+<figcaption>Choices for the four needs in the lecture. Custom agents can also be deployed to Agent Engine.</figcaption>
+</figure>
+
+<h3>Choose a solution <span class="extra-tag"><i aria-hidden="true"></i>Extra</span></h3>
+<div class="definitions l3-choice-game">
+<form id="l3-choice-form">
+<fieldset><legend>Do you need external-facing agents, human support integration or phone platforms?</legend>
+<label><input type="radio" name="external" value="yes"> Yes</label>
+<label><input type="radio" name="external" value="no"> No</label>
+</fieldset>
+<fieldset><legend>Do you need internal search across company data?</legend>
+<label><input type="radio" name="search" value="yes"> Yes</label>
+<label><input type="radio" name="search" value="no"> No</label>
+</fieldset>
+<fieldset><legend>Do agents need conversation history and shared state?</legend>
+<label><input type="radio" name="shared" value="yes"> Yes</label>
+<label><input type="radio" name="shared" value="no"> No</label>
+</fieldset>
+<div class="l3-choice-actions">
+<button type="button" id="l3-choice-decide" disabled>Make the final decision</button>
+<button type="reset">Reset</button>
+</div>
+</form>
+<div class="l3-choice-result" id="l3-choice-result" aria-live="polite" hidden></div>
+</div>
+<script src="../../assets/js/l3-choice.js"></script>
+
+<div class="careful"><strong>Careful</strong> <span class="extra-tag"><i aria-hidden="true"></i>Extra</span>
+<p>“No AI expertise required” does not remove the need to write good instructions and test the agent. Use the slide's wording in the exam.</p></div>
+<div class="careful"><strong>Careful</strong> <span class="extra-tag"><i aria-hidden="true"></i>Extra</span>
+<p>Names have changed since these slides. Vertex AI is now Gemini Enterprise Agent Platform, Agent Engine is Agent Runtime, and Agentspace became part of Gemini Enterprise. Use the slide's wording in the exam.</p></div>
+
+<h3>Exam summary</h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Building an agent exam summary">
+<table>
+<thead><tr><th scope="col">Need</th><th scope="col">Choice</th></tr></thead>
+<tbody>
+<tr><td>External-facing conversations with human support and telephony</td><td>Customer Engagement Suite and Conversational Agents</td></tr>
+<tr><td>Internal search with AI assistant support</td><td>Agentspace</td></tr>
+<tr><td>Custom building blocks</td><td>Google Gen AI SDK or LangChain with Agent Engine</td></tr>
+<tr><td>Agent communication through history and shared state</td><td>ADK with Agent Engine</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>Self-check</h3>
+<details><summary>Which solution does the lecture suggest for external-facing agents that work with human support teams and telephony?</summary><p>Customer Engagement Suite and its Conversational Agents.</p></details>
+<details><summary>Which solution supports internal search across drives, chat, mail, ticketing platforms and databases?</summary><p>Agentspace.</p></details>
+<details><summary>What does ADK handle, and what does Agent Engine provide?</summary><p>ADK handles agent communication through conversation history and shared state. Agent Engine provides a fully managed runtime that allocates and autoscales resources.</p></details>
+<p class="source">Source pages 14–17 · <a href="../../pdfs/26_IntelAg_03_.pdf">Open lecture PDF</a></p>
+</section>
+<nav class="topic-pager" data-pager aria-label="More topic navigation"></nav>
+</main>
+</div>
+</body>
+</html>

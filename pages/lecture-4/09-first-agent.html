@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build &amp; run your first agent · Agent Study Guide</title>
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script src="../../assets/js/lectures.js" defer></script>
+<script src="../../assets/js/nav.js" defer></script>
+<script src="../../assets/js/l4-commands.js" defer></script>
+</head>
+<body>
+<div id="site-top"></div>
+<div class="site-layout">
+<aside id="topic-sidebar"></aside>
+<main>
+<div id="mobile-topics"></div>
+<nav class="topic-pager" data-pager aria-label="Topic navigation"></nav>
+<header><div class="eyebrow">University study guide · Lecture 4</div><span class="l4-badge">Coding</span><h1>Build &amp; run your first agent</h1></header>
+<nav aria-label="Table of contents"><h2>Table of contents</h2><ol><li><a href="#section-1">Run the commands in order</a></li><li><a href="#section-2">What adk create main generates</a></li><li><a href="#section-3">Open the development UI</a></li><li><a href="#section-4">Try it yourself</a></li><li><a href="#self-check">Self-check</a></li><li><a href="#exam-summary">Exam summary</a></li></ol></nav>
+<section id="section-1"><h2>Run the commands in order</h2>
+<p>The lecture creates a project named mas, activates an environment and creates an agent named main. These commands use Linux or macOS activation. On Windows, use the activation command from <a href="05-environment-setup.html">Environment setup</a>.</p><div class="definitions l4-command-game" id="l4-command-game" hidden><h3>Put the commands in order <span class="extra-tag"><i aria-hidden="true"></i>Extra</span></h3><p>Select each command to add it to your sequence. Remove any command to change its position.</p><div id="l4-command-choices" class="l4-chips"></div><h4>Your sequence</h4><ol id="l4-command-order"></ol><div class="l4-actions"><button type="button" id="l4-command-check">Check</button><button type="button" id="l4-command-reset">Reset</button><button type="button" id="l4-command-show">Show answer</button></div><p id="l4-command-feedback" role="status"></p><ol id="l4-command-answer" hidden></ol></div><div class="table-scroll" tabindex="0" role="region" aria-label="Agent creation commands"><table><thead><tr><th scope="col">Step</th><th scope="col">Command</th><th scope="col">What it does</th></tr></thead><tbody><tr><td>1</td><td><code>mkdir mas</code></td><td>Create the project directory.</td></tr>
+<tr><td>2</td><td><code>cd mas</code></td><td>Enter the project directory.</td></tr>
+<tr><td>3</td><td><code>python3 -m venv env</code></td><td>Create the virtual environment.</td></tr>
+<tr><td>4</td><td><code>source env/bin/activate</code></td><td>Activate it on Linux or macOS.</td></tr>
+<tr><td>5</td><td><code>python -V</code></td><td>Check the Python version.</td></tr>
+<tr><td>6</td><td><code>pip install google-adk</code></td><td>Install ADK.</td></tr>
+<tr><td>7</td><td><code>pip show google-adk</code></td><td>Verify the installation.</td></tr>
+<tr><td>8</td><td><code>mkdir agents</code></td><td>Create the folder for agents.</td></tr>
+<tr><td>9</td><td><code>cd agents</code></td><td>Enter the parent folder for agents.</td></tr>
+<tr><td>10</td><td><code>adk create main</code></td><td>Create the main agent package.</td></tr>
+<tr><td>11</td><td><code>adk web</code></td><td>Start the local development UI.</td></tr></tbody></table></div><p>The source command activates the environment in the current shell. PIP is a recursive acronym for PIP Installs Packages.</p>
+</section>
+<section id="section-2"><h2>What adk create main generates</h2>
+<pre class="study-code"><code>agents/
+└── main/
+    ├── __init__.py
+    ├── .env
+    └── agent.py</code></pre><p>The generated package contains an import, configuration and the agent definition. A minimal agent.py can look like this:</p><pre class="study-code"><code>from google.adk.agents.llm_agent import Agent
+
+root_agent = Agent(
+    model=&quot;gemini-2.5-flash&quot;,
+    name=&quot;basic_agent&quot;,
+    description=&quot;Responds to questions about its creation.&quot;,
+    instruction=&quot;Tell users how you were created.&quot;,
+)</code></pre><p>See <a href="06-project-structure.html">Project structure</a> for the import and <a href="07-env-file.html">Configuring models</a> for the backend settings.</p>
+</section>
+<section id="section-3"><h2>Open the development UI</h2>
+<p>From agents/, run <code>adk web</code>. Open the local URL printed in the terminal. The lecture shows http://127.0.0.1:8000. In Cloud Shell, use Web Preview on port 8000. Press Ctrl + c to stop the server.</p><figure class="l4-figure"><div class="l4-dev-ui">
+<div><strong>Agent</strong><p class="l4-ui-field">main ▾</p><strong>Invocations</strong><ul><li>First conversation</li><li>Follow-up question</li></ul></div>
+<div><strong>Development UI</strong><ul class="l4-ui-tabs"><li>Trace</li><li>Events</li><li>State</li><li>Artifacts</li><li>Sessions</li><li>Eval</li></ul>
+<div class="l4-chat-user"><strong>User</strong><p>We are in an AI Agents course, so are you an AI Agent?</p></div>
+<div class="l4-chat-agent"><strong>Agent</strong><p>Yes, I am an AI Agent! More specifically, I am a large language model trained by Google…</p></div>
+<div class="l4-chat-user"><strong>User</strong><p>What is your advice to the attendees of the AI agent course?</p></div>
+<div class="l4-chat-agent"><strong>Agent</strong><p>Practice building agents and test how they respond to different requests.</p></div>
+</div></div><figcaption>Illustrated Dev UI conversation. <span class="extra-tag"><i aria-hidden="true"></i>Extra</span> The reply to the second question is an example.</figcaption></figure><div class="table-scroll" tabindex="0" role="region" aria-label="Study table"><table><thead><tr><th scope="col">Tab</th><th scope="col">What to look at</th></tr></thead><tbody><tr><td>Trace</td><td>Calls and their timing. See <a href="../lecture-5/01-overview.html">Lecture 5</a>.</td></tr>
+<tr><td>Events</td><td>Messages, replies and tool use.</td></tr>
+<tr><td>State</td><td>Working state for the session.</td></tr>
+<tr><td>Artifacts</td><td>Files associated with the session or user.</td></tr>
+<tr><td>Sessions</td><td>Conversations available in the UI.</td></tr>
+<tr><td>Eval</td><td>Evaluation. See <a href="../lecture-8/01-overview.html">Lecture 8</a>.</td></tr></tbody></table></div>
+</section>
+<section id="section-4"><h2>Try it yourself</h2>
+<ol><li>Change instruction and ask the same question again.</li><li>Compare temperature 0.0 and 1.0 in the agent configuration.</li><li>Open Events for one question.</li><li>Create a second folder named agent_maths and find it in the agent dropdown.</li></ol><h3>Other ways to run <span class="extra-tag"><i aria-hidden="true"></i>Extra</span></h3><pre class="study-code"><code>adk run main
+adk web --port 8080</code></pre><p>The first command opens terminal chat. The second starts the web UI on port 8080. All four interaction modes are covered in <a href="../lecture-5/01-overview.html">Lecture 5</a>.</p>
+</section>
+<p class="source">Lecture 4 · <a href="../../pdfs/26_IntelAg_04.pdf">Open lecture PDF</a></p>
+<section id="self-check"><h2>Self-check</h2>
+<details><summary>Where do you run adk web?</summary><p>In the agents folder containing main.</p></details>
+<details><summary>Which files are generated?</summary><p>__init__.py, .env and agent.py.</p></details>
+<details><summary>What should you inspect to see a conversation's events?</summary><p>The Events tab.</p></details>
+</section>
+<section id="exam-summary"><h2>Exam summary</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Lecture 4 exam summary"><table><thead><tr><th scope="col">Concept</th><th scope="col">Key fact</th></tr></thead><tbody><tr><td>adk create main</td><td>Creates the main agent package.</td></tr>
+<tr><td>adk web</td><td>Starts the local development UI from the parent folder.</td></tr>
+<tr><td>Stop</td><td>Press Ctrl + c in the terminal.</td></tr>
+<tr><td>adk run main</td><td>Run a terminal chat.</td></tr></tbody></table></div>
+</section>
+<nav class="topic-pager" data-pager aria-label="More topic navigation"></nav>
+</main>
+</div>
+</body>
+</html>

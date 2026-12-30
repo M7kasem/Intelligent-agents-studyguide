@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ADK key concepts · Agent Study Guide</title>
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script src="../../assets/js/lectures.js" defer></script>
+<script src="../../assets/js/nav.js" defer></script>
+<script src="../../assets/js/l4-concepts.js" defer></script>
+</head>
+<body>
+<div id="site-top"></div>
+<div class="site-layout">
+<aside id="topic-sidebar"></aside>
+<main>
+<div id="mobile-topics"></div>
+<nav class="topic-pager" data-pager aria-label="Topic navigation"></nav>
+<header><div class="eyebrow">University study guide · Lecture 4</div><span class="l4-badge">Theory</span><h1>ADK key concepts</h1></header>
+<nav aria-label="Table of contents"><h2>Table of contents</h2><ol><li><a href="#section-1">Twelve concepts and three platform layers</a></li><li><a href="#section-2">Session vs State vs Event vs Memory</a></li><li><a href="#self-check">Self-check</a></li><li><a href="#exam-summary">Exam summary</a></li></ol></nav>
+<section id="section-1"><h2>Twelve concepts and three platform layers</h2>
+<p>ADK is built around a few primitives. Lecture 3 introduced <a href="../lecture-3/06-adk-includes.html">eight things ADK includes</a>. This lecture expands the view into 12 concepts and three platform layers.</p><h3>Explore the concept grid</h3><p>Choose a concept to read its description. The first three rows follow the slide's column groups. The three bars below them are platform layers.</p><div class="l4-concepts" id="l4-concepts" hidden><div class="l4-concept-grid"><button type="button" class="l4-concept l4-blue" data-concept="0" aria-pressed="false">Agent</button><button type="button" class="l4-concept l4-red" data-concept="3" aria-pressed="false">Tool</button><button type="button" class="l4-concept l4-yellow" data-concept="6" aria-pressed="false">Orchestration</button><button type="button" class="l4-concept l4-green" data-concept="9" aria-pressed="false">Callbacks</button><button type="button" class="l4-concept l4-blue" data-concept="1" aria-pressed="false">BiDi streaming</button><button type="button" class="l4-concept l4-red" data-concept="4" aria-pressed="false">Session management</button><button type="button" class="l4-concept l4-yellow" data-concept="7" aria-pressed="false">Evaluation</button><button type="button" class="l4-concept l4-green" data-concept="10" aria-pressed="false">Deployment</button><button type="button" class="l4-concept l4-blue" data-concept="2" aria-pressed="false">Artifact management</button><button type="button" class="l4-concept l4-red" data-concept="5" aria-pressed="false">Memory</button><button type="button" class="l4-concept l4-yellow" data-concept="8" aria-pressed="false">Code execution</button><button type="button" class="l4-concept l4-green" data-concept="11" aria-pressed="false">Planning</button></div><div class="l4-layer-grid"><button type="button" class="l4-concept l4-blue" data-concept="12" aria-pressed="false">Debugging</button><button type="button" class="l4-concept l4-red" data-concept="13" aria-pressed="false">Trace</button><button type="button" class="l4-concept l4-orange" data-concept="14" aria-pressed="false">Models</button></div><div class="definitions" aria-live="polite"><strong id="l4-concept-name"></strong><p id="l4-concept-description"></p></div></div><h3>Concept reference</h3><div class="table-scroll" tabindex="0" role="region" aria-label="ADK concepts and layers"><table><thead><tr><th scope="col">Concept</th><th scope="col">Meaning</th><th scope="col">Where it is covered</th></tr></thead><tbody><tr><td><strong>Agent</strong></td><td>Fundamental worker for a task. It can reason with an LLM or control a workflow, and delegate through transfer or an explicit Agent Tool.</td><td><a href="../lecture-7/01-overview.html">Lecture 7 labs</a></td></tr>
+<tr><td><strong>BiDi streaming</strong></td><td>Native bidirectional text and audio streaming, for example with the Gemini Live API.</td><td><a href="../lecture-4/01-key-concepts.html#section-1">This page</a></td></tr>
+<tr><td><strong>Artifact management</strong></td><td>Save, load and manage versioned files or binary data, such as images, documents and reports, for a session or user.</td><td><a href="../lecture-4/01-key-concepts.html#section-1">This page</a></td></tr>
+<tr><td><strong>Tool</strong></td><td>Custom functions, agents as tools, code execution, external APIs and long-running asynchronous tools. Developer tooling includes the CLI and Web UI.</td><td><a href="../lecture-7/01-overview.html">Lecture 7 labs</a></td></tr>
+<tr><td><strong>Session management</strong></td><td>A Session is one conversation. Events record communication such as messages and tool use. State is working memory for that conversation.</td><td><a href="#session-comparison">Session comparison</a></td></tr>
+<tr><td><strong>Memory</strong></td><td>Long-term recall about a user across multiple sessions.</td><td><a href="#session-comparison">Session comparison</a></td></tr>
+<tr><td><strong>Orchestration</strong></td><td>Built-in workflow agents and LLM-driven routing determine how work flows. The Runner executes the flow.</td><td><a href="../lecture-4/02-orchestration-runner.html">Page 2</a></td></tr>
+<tr><td><strong>Evaluation</strong></td><td>Create multi-turn evaluation datasets and run evaluations locally through the CLI or UI.</td><td><a href="../lecture-8/01-overview.html">Lecture 8</a></td></tr>
+<tr><td><strong>Code execution</strong></td><td>Agents can generate and run code, usually through tools, for complex calculations or actions.</td><td><a href="../lecture-4/10-beyond-basics.html">Page 10</a></td></tr>
+<tr><td><strong>Callbacks</strong></td><td>Custom functions run at specific points for checks, logging or behavior changes.</td><td><a href="../lecture-4/03-callbacks-react.html">Page 3</a></td></tr>
+<tr><td><strong>Deployment</strong></td><td>Agent Engine is a fully managed Google Cloud service for scaling agents in production.</td><td><a href="../lecture-6/01-overview.html">Lecture 6</a></td></tr>
+<tr><td><strong>Planning</strong></td><td>Break complex goals into smaller steps, for example with a ReAct planner.</td><td><a href="../lecture-4/03-callbacks-react.html">Page 3</a></td></tr>
+<tr><td><strong>Debugging</strong> · Platform layer</td><td>Developer tools help debug agents, interactions and multi-agent systems.</td><td><a href="../lecture-5/01-overview.html">Lecture 5</a></td></tr>
+<tr><td><strong>Trace</strong> · Platform layer</td><td>Cloud Trace collects latency data from distributed applications and helps debug calls between LLM agents and tools.</td><td><a href="../lecture-5/01-overview.html">Lecture 5</a></td></tr>
+<tr><td><strong>Models</strong> · Platform layer</td><td>Underlying LLMs such as Gemini or Claude. The Base LLM interface supports flexible model choices, including open-source or fine-tuned models.</td><td><a href="#section-1">This page</a></td></tr></tbody></table></div>
+</section>
+<section id="section-2"><h2>Session vs State vs Event vs Memory</h2>
+<div id="session-comparison"><div class="table-scroll" tabindex="0" role="region" aria-label="Study table"><table><thead><tr><th scope="col">Term</th><th scope="col">What it holds</th></tr></thead><tbody><tr><td>Session</td><td>One conversation and its context.</td></tr>
+<tr><td>State</td><td>Short-term working memory for that session.</td></tr>
+<tr><td>Event</td><td>A unit of communication in the session history, such as a user message, agent reply or tool use.</td></tr>
+<tr><td>Memory</td><td>Long-term recall about the user across sessions.</td></tr></tbody></table></div></div><p>Recall <a href="../lecture-2/02-agent-parts.html">short-term and long-term memory in Lecture 2</a>.</p>
+</section>
+<p class="source">Lecture 4 · <a href="../../pdfs/26_IntelAg_04.pdf">Open lecture PDF</a></p>
+<section id="self-check"><h2>Self-check</h2>
+<details><summary>What is the difference between State and Memory?</summary><p>State is working memory for one session. Memory recalls information across sessions.</p></details>
+<details><summary>What can an Event record?</summary><p>A user message, agent reply or tool use.</p></details>
+<details><summary>Which layers sit below the 12 concepts?</summary><p>Debugging, Trace and Models.</p></details>
+</section>
+<section id="exam-summary"><h2>Exam summary</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Lecture 4 exam summary"><table><thead><tr><th scope="col">Concept</th><th scope="col">Key fact</th></tr></thead><tbody><tr><td>Agent</td><td>A worker or workflow controller that can delegate.</td></tr>
+<tr><td>Session and State</td><td>A session is one conversation. State is its working memory.</td></tr>
+<tr><td>Memory</td><td>Recall across sessions.</td></tr>
+<tr><td>Orchestration</td><td>Workflow agents and dynamic routing are executed by the Runner.</td></tr>
+<tr><td>Platform layers</td><td>Debugging, Trace and Models.</td></tr></tbody></table></div>
+</section>
+<nav class="topic-pager" data-pager aria-label="More topic navigation"></nav>
+</main>
+</div>
+</body>
+</html>

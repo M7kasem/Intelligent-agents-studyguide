@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Callbacks &amp; the ReAct planner · Agent Study Guide</title>
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script src="../../assets/js/lectures.js" defer></script>
+<script src="../../assets/js/nav.js" defer></script>
+
+</head>
+<body>
+<div id="site-top"></div>
+<div class="site-layout">
+<aside id="topic-sidebar"></aside>
+<main>
+<div id="mobile-topics"></div>
+<nav class="topic-pager" data-pager aria-label="Topic navigation"></nav>
+<header><div class="eyebrow">University study guide · Lecture 4</div><span class="l4-badge">Theory</span><h1>Callbacks &amp; the ReAct planner</h1></header>
+<nav aria-label="Table of contents"><h2>Table of contents</h2><ol><li><a href="#section-1">Callbacks</a></li><li><a href="#section-2">Callback code preview <span class="extra-tag"><i aria-hidden="true"></i>Extra</span></a></li><li><a href="#section-3">ReAct planner</a></li><li><a href="#section-4">Planner code preview <span class="extra-tag"><i aria-hidden="true"></i>Extra</span></a></li><li><a href="#self-check">Self-check</a></li><li><a href="#exam-summary">Exam summary</a></li></ol></nav>
+<section id="section-1"><h2>Callbacks</h2>
+<p>A callback is a function passed to another function to run at a specific time, for example after an asynchronous operation. In ADK, callbacks run at points in the agent's execution cycle to observe or change behavior.</p><div class="l4-grid"><div class="l4-card"><strong>Monitoring and logging</strong><p>Record what happens during execution.</p></div><div class="l4-card"><strong>State management</strong><p>Capture state before the session ends so it can be persisted.</p></div><div class="l4-card"><strong>Custom logic</strong><p>Format a tool result before it goes back to the LLM.</p></div></div><figure class="l4-figure"><svg class="study-svg" viewBox="0 0 360 190" role="img"><title>Callback hooks before and after agent, model and tool actions</title><g fill="#eff6ff" stroke="#2563eb"><rect x="105" y="8" width="150" height="46" rx="8"/><rect x="105" y="70" width="150" height="46" rx="8"/><rect x="105" y="132" width="150" height="46" rx="8"/></g><g fill="#1f2933" font-size="16" text-anchor="middle"><text x="180" y="37">Agent</text><text x="48" y="37">Before</text><text x="312" y="37">After</text><text x="180" y="99">Model</text><text x="48" y="99">Before</text><text x="312" y="99">After</text><text x="180" y="161">Tool</text><text x="48" y="161">Before</text><text x="312" y="161">After</text></g><g stroke="#475569" stroke-width="2" fill="none"><path d="M84 31 H103 M257 31 H276"/><path d="M84 93 H103 M257 93 H276"/><path d="M84 155 H103 M257 155 H276"/></g></svg><figcaption>Each kind of action has before and after hooks. Their timing follows the action being called.</figcaption></figure><p>The full list of six hooks and their return behavior is covered in <a href="../lecture-5/01-overview.html">Lecture 5</a>.</p>
+</section>
+<section id="section-2"><h2>Callback code preview <span class="extra-tag"><i aria-hidden="true"></i>Extra</span></h2>
+<pre class="study-code"><code>from google.adk.agents.callback_context import CallbackContext
+from google.adk.models import LlmRequest, LlmResponse
+from typing import Optional
+
+def log_before_model(callback_context: CallbackContext,
+                     llm_request: LlmRequest) -&gt; Optional[LlmResponse]:
+    print(&quot;About to call the model...&quot;)
+    return None   # None = continue normally
+
+root_agent = Agent(..., before_model_callback=log_before_model)</code></pre><p>This preview logs before the model call. Returning None lets execution continue normally. The Agent definition is abbreviated here.</p>
+</section>
+<section id="section-3"><h2>ReAct planner</h2>
+<p>ReAct combines reasoning and acting. The agent repeats Thought, Action and Observation, using the observation to inform the next thought until it meets the goal.</p><figure class="l4-figure"><svg class="study-svg" viewBox="0 0 360 240" role="img"><title>ReAct loop: the observation feeds the next thought</title><rect x="25" y="4" width="310" height="40" rx="8" fill="#eff6ff" stroke="#2563eb"/><text x="180" y="29" text-anchor="middle" font-size="16" fill="#1f2933">Thought · reason about the goal</text><path d="M180 44 v10" stroke="#475569" stroke-width="2"/><path d="M175 51 l5 7 5 -7" fill="#475569"/><rect x="25" y="62" width="310" height="40" rx="8" fill="#eff6ff" stroke="#2563eb"/><text x="180" y="87" text-anchor="middle" font-size="16" fill="#1f2933">Action · use a tool or take a step</text><path d="M180 102 v10" stroke="#475569" stroke-width="2"/><path d="M175 109 l5 7 5 -7" fill="#475569"/><rect x="25" y="120" width="310" height="40" rx="8" fill="#eff6ff" stroke="#2563eb"/><text x="180" y="145" text-anchor="middle" font-size="16" fill="#1f2933">Observation · read the result</text><path d="M180 160 v10" stroke="#475569" stroke-width="2"/><path d="M175 167 l5 7 5 -7" fill="#475569"/><rect x="25" y="178" width="310" height="40" rx="8" fill="#eff6ff" stroke="#2563eb"/><text x="180" y="203" text-anchor="middle" font-size="16" fill="#1f2933">Return to Thought if needed</text></svg><figcaption>ReAct loop: the observation feeds the next thought</figcaption></figure><div class="l4-grid"><div class="l4-card"><strong>Adapt</strong><p>Change the next step when new information arrives.</p></div><div class="l4-card"><strong>Ground reasoning</strong><p>Use real-time facts to reduce hallucinations.</p></div><div class="l4-card"><strong>Handle complexity</strong><p>Work through open-ended, multi-step problems.</p></div></div><p>Connect this to <a href="../lecture-2/01-agent-definitions.html">model reasoning and planning</a> and the <a href="../lecture-7/01-overview.html">Lecture 7 search lab</a>, where a search tool provides live information.</p>
+</section>
+<section id="section-4"><h2>Planner code preview <span class="extra-tag"><i aria-hidden="true"></i>Extra</span></h2>
+<pre class="study-code"><code>from google.adk.planners import PlanReActPlanner
+Agent(..., planner=PlanReActPlanner())</code></pre><p>The Agent call is abbreviated to show the planner setting.</p>
+</section>
+<p class="source">Lecture 4 · <a href="../../pdfs/26_IntelAg_04.pdf">Open lecture PDF</a></p>
+<section id="self-check"><h2>Self-check</h2>
+<details><summary>What can a callback do before a model call?</summary><p>For example, log the call and return None to continue.</p></details>
+<details><summary>What feeds the next thought in ReAct?</summary><p>The observation from the previous action.</p></details>
+<details><summary>Where are the six hooks covered in depth?</summary><p>Lecture 5.</p></details>
+</section>
+<section id="exam-summary"><h2>Exam summary</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Lecture 4 exam summary"><table><thead><tr><th scope="col">Concept</th><th scope="col">Key fact</th></tr></thead><tbody><tr><td>Callback</td><td>Runs at a specific point in the execution cycle.</td></tr>
+<tr><td>Uses</td><td>Logging, state management and custom logic.</td></tr>
+<tr><td>ReAct</td><td>Thought → Action → Observation, then repeat as needed.</td></tr></tbody></table></div>
+</section>
+<nav class="topic-pager" data-pager aria-label="More topic navigation"></nav>
+</main>
+</div>
+</body>
+</html>

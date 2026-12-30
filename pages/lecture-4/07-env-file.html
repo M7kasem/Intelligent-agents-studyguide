@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Configuring models with .env · Agent Study Guide</title>
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script src="../../assets/js/lectures.js" defer></script>
+<script src="../../assets/js/nav.js" defer></script>
+
+</head>
+<body>
+<div id="site-top"></div>
+<div class="site-layout">
+<aside id="topic-sidebar"></aside>
+<main>
+<div id="mobile-topics"></div>
+<nav class="topic-pager" data-pager aria-label="Topic navigation"></nav>
+<header><div class="eyebrow">University study guide · Lecture 4</div><span class="l4-badge">Coding</span><h1>Configuring models with .env</h1></header>
+<nav aria-label="Table of contents"><h2>Table of contents</h2><ol><li><a href="#section-1">Choose the backend</a></li><li><a href="#section-2">Model names in code</a></li><li><a href="#section-3">Create and protect the configuration</a></li><li><a href="#self-check">Self-check</a></li><li><a href="#exam-summary">Exam summary</a></li></ol></nav>
+<section id="section-1"><h2>Choose the backend</h2>
+<p>Each agent can have a .env file for its configuration. The lecture shows Google AI Studio with the Gemini API for development and demos, and Vertex AI for production.</p><div class="comparison"><div><h3>Vertex AI</h3><pre class="study-code"><code># Vertex AI (production; used in the `tool` and `par` labs)
+GOOGLE_GENAI_USE_VERTEXAI=1
+GOOGLE_CLOUD_PROJECT=very-best-project
+GOOGLE_CLOUD_LOCATION=us-central1
+MODEL='gemini-2.0-flash-exp'</code></pre></div><div><h3>Google AI Studio / Gemini API</h3><pre class="study-code"><code># Google AI Studio / Gemini API (dev &amp; demos; used in the `toolless` lab)
+GOOGLE_GENAI_USE_VERTEXAI=0
+GOOGLE_API_KEY=your-api-key-here</code></pre></div></div><div class="table-scroll" tabindex="0" role="region" aria-label="Study table"><table><thead><tr><th scope="col">Variable</th><th scope="col">Meaning</th><th scope="col">When needed</th></tr></thead><tbody><tr><td><code>GOOGLE_GENAI_USE_VERTEXAI</code></td><td>Selects Vertex AI with 1 or the Gemini API with 0 in these examples.</td><td>Both configurations</td></tr>
+<tr><td><code>GOOGLE_CLOUD_PROJECT</code></td><td>Cloud project identifier.</td><td>Vertex AI</td></tr>
+<tr><td><code>GOOGLE_CLOUD_LOCATION</code></td><td>Cloud location for the project.</td><td>Vertex AI</td></tr>
+<tr><td><code>GOOGLE_API_KEY</code></td><td>API key for the Gemini API.</td><td>Gemini API example</td></tr>
+<tr><td><code>MODEL</code></td><td>Model name read by the agent code if configured to use it.</td><td>When the agent reads MODEL.</td></tr></tbody></table></div>
+</section>
+<section id="section-2"><h2>Model names in code</h2>
+<p>The slide's .env includes MODEL and agent.py uses model=MODEL. The generated example can instead contain a hard-coded model name such as gemini-2.5-flash. To read the value from the environment, use the following code:</p><pre class="study-code"><code>import os
+
+MODEL = os.getenv(&quot;MODEL&quot;, &quot;gemini-2.5-flash&quot;)</code></pre><p>ADK loads the agent's .env into the environment when it starts. The second argument is the fallback if MODEL is absent. Model names change over time. Use the name required by your lab.</p>
+</section>
+<section id="section-3"><h2>Create and protect the configuration</h2>
+<p>The command adk create followed by a name asks for the model and backend and writes the configuration file. <a href="../lecture-7/01-overview.html">Lecture 7</a> shows the Cloud Shell prompts.</p><div class="careful"><strong>Careful</strong> <span class="extra-tag"><i aria-hidden="true"></i>Extra</span><p>Never commit API keys. Add .env to .gitignore and use placeholders in notes and screenshots. The values above are examples; supply your own authorized project or key locally.</p></div>
+</section>
+<p class="source">Lecture 4 · <a href="../../pdfs/26_IntelAg_04.pdf">Open lecture PDF</a></p>
+<section id="self-check"><h2>Self-check</h2>
+<details><summary>Which value selects Vertex AI in the example?</summary><p>GOOGLE_GENAI_USE_VERTEXAI=1.</p></details>
+<details><summary>Does a MODEL line change a hard-coded model?</summary><p>Only if the agent code reads MODEL.</p></details>
+<details><summary>What should you exclude from Git?</summary><p>The .env file containing secrets such as API keys.</p></details>
+</section>
+<section id="exam-summary"><h2>Exam summary</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Lecture 4 exam summary"><table><thead><tr><th scope="col">Concept</th><th scope="col">Key fact</th></tr></thead><tbody><tr><td>Vertex AI</td><td>GOOGLE_GENAI_USE_VERTEXAI=1 with project and location.</td></tr>
+<tr><td>Gemini API</td><td>GOOGLE_GENAI_USE_VERTEXAI=0 with an API key in the example.</td></tr>
+<tr><td>MODEL</td><td>Read with os.getenv when the code is set up to do so.</td></tr>
+<tr><td>Keys</td><td>Keep them out of Git.</td></tr></tbody></table></div>
+</section>
+<nav class="topic-pager" data-pager aria-label="More topic navigation"></nav>
+</main>
+</div>
+</body>
+</html>

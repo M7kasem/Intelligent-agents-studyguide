@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Troubleshooting: spot the bug · Agent Study Guide</title>
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script src="../../assets/js/lectures.js" defer></script>
+<script src="../../assets/js/nav.js" defer></script>
+<script src="../../assets/js/l4-debug.js" defer></script>
+</head>
+<body>
+<div id="site-top"></div>
+<div class="site-layout">
+<aside id="topic-sidebar"></aside>
+<main>
+<div id="mobile-topics"></div>
+<nav class="topic-pager" data-pager aria-label="Topic navigation"></nav>
+<header><div class="eyebrow">University study guide · Lecture 4</div><span class="l4-badge">Coding</span><h1>Troubleshooting: spot the bug</h1></header>
+<nav aria-label="Table of contents"><h2>Table of contents</h2><ol><li><a href="#section-1">Read the symptom</a></li><li><a href="#section-2">Spot the bug <span class="extra-tag"><i aria-hidden="true"></i>Extra</span></a></li><li><a href="#self-check">Self-check</a></li><li><a href="#exam-summary">Exam summary</a></li></ol></nav>
+<section id="section-1"><h2>Read the symptom</h2>
+<p>Start with the working folder, active environment, package files and configuration. The table describes symptoms in plain words so you can identify the cause without relying on a particular error message.</p><div class="table-scroll" tabindex="0" role="region" aria-label="Troubleshooting reference"><table><thead><tr><th scope="col">Problem</th><th scope="col">Symptom</th><th scope="col">Cause</th><th scope="col">Fix</th></tr></thead><tbody><tr><td>Command unavailable</td><td>The terminal cannot find the adk command.</td><td>Environment not activated or ADK not installed.</td><td>Activate the environment and check pip show google-adk.</td></tr>
+<tr><td>Wrong working folder</td><td>The expected agent is missing from the dropdown.</td><td>adk web was run inside the agent folder.</td><td>Run adk web from the parent agents/ folder.</td></tr>
+<tr><td>Package import</td><td>The agent folder is not recognized.</td><td>The package lacks __init__.py or its import.</td><td>Add __init__.py with from . import agent.</td></tr>
+<tr><td>Root variable</td><td>The agent cannot be loaded as the root.</td><td>The module does not define root_agent.</td><td>Name the root variable root_agent.</td></tr>
+<tr><td>Syntax</td><td>The module fails to load.</td><td>An unclosed expression breaks the import.</td><td>Fix the syntax in agent.py and try loading it again.</td></tr>
+<tr><td>Authentication</td><td>Authentication or permission fails.</td><td>The selected backend lacks the required credentials.</td><td>Check .env, the backend choice and the required key or project permissions.</td></tr>
+<tr><td>Agent name</td><td>The agent name is rejected.</td><td>The name contains a hyphen.</td><td>Use a valid identifier such as my_agent.</td></tr>
+<tr><td>Environment location</td><td>The environment folder appears as a possible agent or confuses discovery.</td><td>The virtual environment is inside agents/.</td><td>Keep the environment outside the agent folders.</td></tr></tbody></table></div>
+</section>
+<section id="section-2"><h2>Spot the bug <span class="extra-tag"><i aria-hidden="true"></i>Extra</span></h2>
+<p>Read each case and choose the likely cause. Open the explanation to see the fix.</p><div class="l4-debug-grid"><div class="l4-card l4-debug-case" data-answer="0"><h3>Case 1 · Command unavailable</h3><pre class="study-code"><code>adk web</code></pre><p>Symptom: The terminal cannot find the adk command.</p>
+ <div class="l4-debug-choices" hidden><button type="button" data-choice="0">Environment not activated or ADK not installed.</button><button type="button" data-choice="1">The package lacks __init__.py or its import.</button><button type="button" data-choice="2">An unclosed expression breaks the import.</button></div>
+ <p class="l4-debug-feedback" role="status" hidden></p><details class="l4-debug-answer"><summary>Cause and fix</summary><p>Environment not activated or ADK not installed. Activate the environment and check pip show google-adk.</p></details></div>
+<div class="l4-card l4-debug-case" data-answer="1"><h3>Case 2 · Wrong working folder</h3><pre class="study-code"><code>agents/agent_grammar/  ← current folder</code></pre><p>Symptom: The expected agent is missing from the dropdown.</p>
+ <div class="l4-debug-choices" hidden><button type="button" data-choice="0">The module does not define root_agent.</button><button type="button" data-choice="1">adk web was run inside the agent folder.</button><button type="button" data-choice="2">The selected backend lacks the required credentials.</button></div>
+ <p class="l4-debug-feedback" role="status" hidden></p><details class="l4-debug-answer"><summary>Cause and fix</summary><p>adk web was run inside the agent folder. Run adk web from the parent agents/ folder.</p></details></div>
+<div class="l4-card l4-debug-case" data-answer="0"><h3>Case 3 · Package import</h3><pre class="study-code"><code>agent_grammar/
+  agent.py
+  (no __init__.py)</code></pre><p>Symptom: The agent folder is not recognized.</p>
+ <div class="l4-debug-choices" hidden><button type="button" data-choice="0">The package lacks __init__.py or its import.</button><button type="button" data-choice="1">An unclosed expression breaks the import.</button><button type="button" data-choice="2">The name contains a hyphen.</button></div>
+ <p class="l4-debug-feedback" role="status" hidden></p><details class="l4-debug-answer"><summary>Cause and fix</summary><p>The package lacks __init__.py or its import. Add __init__.py with from . import agent.</p></details></div>
+<div class="l4-card l4-debug-case" data-answer="1"><h3>Case 4 · Root variable</h3><pre class="study-code"><code>my_agent = Agent(...)</code></pre><p>Symptom: The agent cannot be loaded as the root.</p>
+ <div class="l4-debug-choices" hidden><button type="button" data-choice="0">The selected backend lacks the required credentials.</button><button type="button" data-choice="1">The module does not define root_agent.</button><button type="button" data-choice="2">The virtual environment is inside agents/.</button></div>
+ <p class="l4-debug-feedback" role="status" hidden></p><details class="l4-debug-answer"><summary>Cause and fix</summary><p>The module does not define root_agent. Name the root variable root_agent.</p></details></div>
+<div class="l4-card l4-debug-case" data-answer="0"><h3>Case 5 · Syntax</h3><pre class="study-code"><code>root_agent = Agent(
+    name=&quot;main&quot;
+</code></pre><p>Symptom: The module fails to load.</p>
+ <div class="l4-debug-choices" hidden><button type="button" data-choice="0">An unclosed expression breaks the import.</button><button type="button" data-choice="1">The name contains a hyphen.</button><button type="button" data-choice="2">Environment not activated or ADK not installed.</button></div>
+ <p class="l4-debug-feedback" role="status" hidden></p><details class="l4-debug-answer"><summary>Cause and fix</summary><p>An unclosed expression breaks the import. Fix the syntax in agent.py and try loading it again.</p></details></div>
+<div class="l4-card l4-debug-case" data-answer="1"><h3>Case 6 · Authentication</h3><pre class="study-code"><code>GOOGLE_GENAI_USE_VERTEXAI=0
+# API key missing</code></pre><p>Symptom: Authentication or permission fails.</p>
+ <div class="l4-debug-choices" hidden><button type="button" data-choice="0">The virtual environment is inside agents/.</button><button type="button" data-choice="1">The selected backend lacks the required credentials.</button><button type="button" data-choice="2">adk web was run inside the agent folder.</button></div>
+ <p class="l4-debug-feedback" role="status" hidden></p><details class="l4-debug-answer"><summary>Cause and fix</summary><p>The selected backend lacks the required credentials. Check .env, the backend choice and the required key or project permissions.</p></details></div></div>
+</section>
+<p class="source">Lecture 4 · <a href="../../pdfs/26_IntelAg_04.pdf">Open lecture PDF</a></p>
+<section id="self-check"><h2>Self-check</h2>
+<details><summary>Why might an agent be missing from the dropdown?</summary><p>Check the working directory and package files.</p></details>
+<details><summary>What breaks the import chain?</summary><p>A syntax error in agent.py or a missing package import.</p></details>
+<details><summary>Where should the virtual environment live?</summary><p>Outside the agents folder.</p></details>
+</section>
+<section id="exam-summary"><h2>Exam summary</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Lecture 4 exam summary"><table><thead><tr><th scope="col">Concept</th><th scope="col">Key fact</th></tr></thead><tbody><tr><td>Command</td><td>Check activation and installation.</td></tr>
+<tr><td>Discovery</td><td>Run adk web from the parent of agent folders.</td></tr>
+<tr><td>Import</td><td>Check __init__.py, root_agent and syntax.</td></tr>
+<tr><td>Configuration</td><td>Check the backend and credentials.</td></tr>
+<tr><td>Names and folders</td><td>Use valid identifiers and keep the environment outside agents/.</td></tr></tbody></table></div>
+</section>
+<nav class="topic-pager" data-pager aria-label="More topic navigation"></nav>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beyond the basics: agent.py variants · Agent Study Guide</title>
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script src="../../assets/js/lectures.js" defer></script>
+<script src="../../assets/js/nav.js" defer></script>
+
+</head>
+<body>
+<div id="site-top"></div>
+<div class="site-layout">
+<aside id="topic-sidebar"></aside>
+<main>
+<div id="mobile-topics"></div>
+<nav class="topic-pager" data-pager aria-label="Topic navigation"></nav>
+<header><div class="eyebrow">University study guide · Lecture 4</div><span class="l4-badge">Coding</span> <span class="extra-tag"><i aria-hidden="true"></i>Extra</span><h1>Beyond the basics: agent.py variants</h1></header>
+<nav aria-label="Table of contents"><h2>Table of contents</h2><ol><li><a href="#section-1">Custom function tool</a></li><li><a href="#section-2">Built-in Google Search tool</a></li><li><a href="#section-3">Separate folders or sub-agents</a></li><li><a href="#section-4">Predictable pipeline</a></li><li><a href="#self-check">Self-check</a></li><li><a href="#exam-summary">Exam summary</a></li></ol></nav>
+<section id="section-1"><h2>Custom function tool</h2>
+<p><span class="extra-tag"><i aria-hidden="true"></i>Extra</span> These variants assume Agent and MODEL are defined as on <a href="08-agent-py.html">Anatomy of agent.py</a>.</p><pre class="study-code"><code>def get_word_count(text: str) -&gt; dict:
+    &quot;&quot;&quot;Counts the words in a piece of text.
+
+    Args:
+        text: The text to count words in.
+
+    Returns:
+        A dict with the status and the word count.
+    &quot;&quot;&quot;
+    return {&quot;status&quot;: &quot;success&quot;, &quot;word_count&quot;: len(text.split())}
+
+root_agent = Agent(
+    model=MODEL,
+    name=&quot;counter_agent&quot;,
+    description=&quot;Counts words in text the user provides.&quot;,
+    instruction=&quot;Use the get_word_count tool whenever the user asks for a word count.&quot;,
+    tools=[get_word_count],
+)</code></pre><p>ADK wraps the function as a tool. Its docstring and type hints tell the model when and how to call it. See expected tool use in <a href="../lecture-8/01-overview.html">Lecture 8 evaluation</a>.</p>
+</section>
+<section id="section-2"><h2>Built-in Google Search tool</h2>
+<pre class="study-code"><code>from google.adk.tools import google_search
+tools=[google_search]</code></pre><p>Add google_search to the agent's tools to ground answers in live search results. The <a href="../lecture-7/01-overview.html">Lecture 7 tool lab</a> shows why a plain agent can miss live information.</p>
+</section>
+<section id="section-3"><h2>Separate folders or sub-agents</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Study table"><table><thead><tr><th scope="col">Arrangement</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td>Two folders</td><td>Two separate root agents appear in the development UI.</td></tr>
+<tr><td>Sub-agents</td><td>One root agent contains specialists in its sub_agents list.</td></tr></tbody></table></div><pre class="study-code"><code>grammar_agent = Agent(
+    model=MODEL, name=&quot;grammar_agent&quot;,
+    description=&quot;Fixes grammar and spelling in the user's text.&quot;,
+    instruction=&quot;Correct the user's text and briefly explain the changes.&quot;,
+)
+maths_agent = Agent(
+    model=MODEL, name=&quot;maths_agent&quot;,
+    description=&quot;Solves arithmetic and algebra problems step by step.&quot;,
+    instruction=&quot;Solve the problem step by step and state the final answer.&quot;,
+)
+root_agent = Agent(
+    model=MODEL, name=&quot;root_agent&quot;,
+    description=&quot;Routes user requests to the right specialist.&quot;,
+    instruction=&quot;Send grammar questions to grammar_agent and maths questions to maths_agent.&quot;,
+    sub_agents=[grammar_agent, maths_agent],
+)</code></pre><p>The parent routes to grammar_agent or maths_agent using their descriptions. Review <a href="../lecture-3/05-adk-multi-agent.html">the hierarchy in Lecture 3</a> and <a href="../lecture-6/01-overview.html">transfer rules in Lecture 6</a>.</p>
+</section>
+<section id="section-4"><h2>Predictable pipeline</h2>
+<pre class="study-code"><code>from google.adk.agents import SequentialAgent, Agent
+
+fetch_agent = Agent(
+    model=MODEL,
+    name=&quot;fetch_agent&quot;,
+    instruction=&quot;Extract the data supplied in the user's request.&quot;,
+)
+summarize_agent = Agent(
+    model=MODEL,
+    name=&quot;summarize_agent&quot;,
+    instruction=&quot;Summarize the data from the previous step.&quot;,
+)
+root_agent = SequentialAgent(
+    name=&quot;pipeline&quot;,
+    sub_agents=[fetch_agent, summarize_agent],
+)</code></pre><p>SequentialAgent runs the two workers in order. This version extracts supplied data, then summarizes it. The <a href="../lecture-6/01-overview.html">Lecture 6 workflow discussion</a> and <a href="../lecture-7/01-overview.html">parallel lab in Lecture 7</a> cover more workflow examples.</p>
+</section>
+<p class="source">Lecture 4 · <a href="../../pdfs/26_IntelAg_04.pdf">Open lecture PDF</a></p>
+<section id="self-check"><h2>Self-check</h2>
+<details><summary>What helps the model call a custom function?</summary><p>Its docstring and type hints.</p></details>
+<details><summary>When are two folders separate agents?</summary><p>When each is its own agent package.</p></details>
+<details><summary>What determines the order in SequentialAgent?</summary><p>The sub_agents list.</p></details>
+</section>
+<section id="exam-summary"><h2>Exam summary</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Lecture 4 exam summary"><table><thead><tr><th scope="col">Concept</th><th scope="col">Key fact</th></tr></thead><tbody><tr><td>Function tool</td><td>Use a typed function with a docstring and list it in tools.</td></tr>
+<tr><td>Search</td><td>Add google_search to the tools list.</td></tr>
+<tr><td>Sub-agents</td><td>Use sub_agents for specialists inside one root.</td></tr>
+<tr><td>SequentialAgent</td><td>Runs workers in the order listed.</td></tr></tbody></table></div>
+</section>
+<nav class="topic-pager" data-pager aria-label="More topic navigation"></nav>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ADK Multi-Agent Systems · Agent Study Guide</title>
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script src="../../assets/js/lectures.js" defer></script><script src="../../assets/js/nav.js" defer></script>
+</head>
+<body>
+<div id="site-top"></div>
+<div class="site-layout">
+<aside id="topic-sidebar"></aside>
+<main>
+<div id="mobile-topics"></div>
+<nav class="topic-pager" data-pager aria-label="Topic navigation"></nav>
+<section id="adk-multi-agent">
+<h2>5. ADK multi-agent systems</h2>
+<p>A parent agent can send different jobs to sub-agents that specialize in them. Agent Development Kit helps developers build and customize systems of agents like this.</p>
+
+<h3>What does that even mean?</h3>
+<div class="l3-term-cards">
+<div class="l3-term-card"><strong>Multi-agent system</strong><p class="l3-reaction">How many agents are involved?</p><p>Several specialized agents are arranged in a hierarchy.</p></div>
+<div class="l3-term-card"><strong>root_agent</strong><p class="l3-reaction">Who starts the work?</p><p>The root is the parent at the top of the tree.</p></div>
+<div class="l3-term-card"><strong>sub_agent</strong><p class="l3-reaction">An agent inside another agent's team?</p><p>A sub-agent handles a specialized task. It may have sub-agents of its own.</p></div>
+<div class="l3-term-card"><strong>Tool</strong><p class="l3-reaction">Does an agent need a toolkit?</p><p>A tool is attached to an agent in the lecture's tree.</p></div>
+<div class="l3-term-card"><strong>Agent Development Kit (ADK)</strong><p class="l3-reaction">Is this the developer's kit?</p><p>It helps developers build, manage, evaluate and deploy AI-powered agents.</p></div>
+</div>
+
+<h3>The restaurant team <span class="extra-tag"><i aria-hidden="true"></i>Extra</span></h3>
+<p>Imagine a restaurant. The head chef is the root_agent. The sous chef is the middle sub_agent and steers orders to four stations, Baking, Grill, Soup and Salad. Baking has the oven as its tool. Salad has the knife as its tool.</p>
+<h3>Terms in the story</h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Agent tree in the restaurant story">
+<table>
+<thead><tr><th scope="col">Term</th><th scope="col">In the story</th><th scope="col">Technical meaning (exam wording)</th></tr></thead>
+<tbody>
+<tr><td>root_agent</td><td>Head chef</td><td>The parent agent at the top of the hierarchy.</td></tr>
+<tr><td>Middle sub_agent</td><td>Sous chef</td><td>A sub-agent that has sub-agents of its own.</td></tr>
+<tr><td>Specialized sub_agents</td><td>Baking, Grill, Soup and Salad</td><td>Agents that complete different specialized tasks.</td></tr>
+<tr><td>Tool</td><td>Oven for Baking and knife for Salad</td><td>The first and fourth specialized sub-agents have a tool in the lecture's tree.</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>How ADK agents are arranged</h3>
+<p>ADK helps developers build, manage, evaluate and deploy AI-powered agents. The lecture describes it as a client-side, Python SDK for quickly building and customizing multi-agent systems.</p>
+<p>A parent agent steers the flow to sub-agents for specialized tasks. Each sub-agent may have sub-agents of its own.</p>
+<figure class="l3-figure">
+<svg class="study-svg" viewBox="0 0 340 320" role="img" aria-label="root_agent connects to one sub_agent. That sub_agent connects to four sub_agents. Only the first and fourth of the four connect to a tool.">
+<g fill="none" stroke="#475569" stroke-width="2">
+<path d="M63 46 V67 M122 88 H143 V291 M143 135 H156 M143 187 H156 M143 239 H156 M143 291 H156"/>
+<path d="M260 135 H273 M260 291 H273" stroke-dasharray="3 3"/>
+</g>
+<g fill="#eff6ff" stroke="#2563eb" stroke-width="1.5">
+<rect x="4" y="5" width="118" height="41" rx="8"/>
+<rect x="4" y="67" width="118" height="42" rx="8"/>
+<rect x="156" y="114" width="104" height="42" rx="8"/>
+<rect x="156" y="166" width="104" height="42" rx="8"/>
+<rect x="156" y="218" width="104" height="42" rx="8"/>
+<rect x="156" y="270" width="104" height="42" rx="8"/>
+<rect x="273" y="114" width="64" height="42" rx="8"/>
+<rect x="273" y="270" width="64" height="42" rx="8"/>
+</g>
+<g text-anchor="middle" font-family="system-ui,sans-serif" fill="#1f2933">
+<text x="63" y="31">root_agent</text>
+<text x="63" y="94">sub_agent</text>
+<text x="208" y="141">sub_agent</text>
+<text x="208" y="193">sub_agent</text>
+<text x="208" y="245">sub_agent</text>
+<text x="208" y="297">sub_agent</text>
+<text x="305" y="141">tool</text>
+<text x="305" y="297">tool</text>
+</g>
+</svg>
+<figcaption>The root has one sub-agent. That sub-agent has four sub-agents, with tools on the first and fourth.</figcaption>
+</figure>
+
+<h3>Route the restaurant orders <span class="extra-tag"><i aria-hidden="true"></i>Extra</span></h3>
+<div class="definitions l3-sort" id="l3-route">
+<div id="l3-route-round">
+<p id="l3-route-count" class="source"></p>
+<p id="l3-route-order" tabindex="-1"></p>
+<div class="l3-sort-actions" id="l3-route-choices" aria-label="Choose a station">
+<button type="button" data-station="Baking">Baking</button>
+<button type="button" data-station="Grill">Grill</button>
+<button type="button" data-station="Soup">Soup</button>
+<button type="button" data-station="Salad">Salad</button>
+</div>
+<p id="l3-route-feedback" class="l3-sort-feedback" role="status" aria-live="polite"></p>
+<button type="button" id="l3-route-next" hidden>Next order</button>
+</div>
+<div id="l3-route-result" hidden>
+<p id="l3-route-score" role="status"></p>
+<button type="button" id="l3-route-replay">Play again</button>
+</div>
+<noscript><p>Enable JavaScript to play the routing game.</p></noscript>
+</div>
+<script src="../../assets/js/l3-routing.js"></script>
+
+<div class="careful"><strong>Careful</strong> <span class="extra-tag"><i aria-hidden="true"></i>Extra</span>
+<p>ADK is no longer only for Python. Use the slide's wording in the exam.</p></div>
+
+<h3>Exam summary</h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="ADK multi-agent systems exam summary">
+<table>
+<thead><tr><th scope="col">Concept</th><th scope="col">Key fact</th></tr></thead>
+<tbody>
+<tr><td>ADK</td><td>Helps developers build, manage, evaluate and deploy AI-powered agents.</td></tr>
+<tr><td>SDK</td><td>A client-side, Python SDK to quickly build and customize multi-agent systems.</td></tr>
+<tr><td>Parent agent</td><td>Steers the flow to sub-agents for different specialized tasks.</td></tr>
+<tr><td>Sub-agent</td><td>May have sub-agents of its own.</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>Self-check</h3>
+<details><summary>What can developers do with ADK?</summary><p>Build, manage, evaluate and deploy AI-powered agents.</p></details>
+<details><summary>How does the lecture describe ADK as an SDK?</summary><p>A client-side, Python SDK to quickly build and customize multi-agent systems.</p></details>
+<details><summary>What does a parent agent do, and can a sub-agent have its own sub-agents?</summary><p>The parent steers the flow to sub-agents for specialized tasks. A sub-agent may have sub-agents of its own.</p></details>
+<p class="source">Source pages 18–20 · <a href="../../pdfs/26_IntelAg_03_.pdf">Open lecture PDF</a></p>
+</section>
+<nav class="topic-pager" data-pager aria-label="More topic navigation"></nav>
+</main>
+</div>
+</body>
+</html>

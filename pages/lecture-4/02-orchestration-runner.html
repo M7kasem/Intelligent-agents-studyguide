@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orchestration vs. Runner · Agent Study Guide</title>
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script src="../../assets/js/lectures.js" defer></script>
+<script src="../../assets/js/nav.js" defer></script>
+
+</head>
+<body>
+<div id="site-top"></div>
+<div class="site-layout">
+<aside id="topic-sidebar"></aside>
+<main>
+<div id="mobile-topics"></div>
+<nav class="topic-pager" data-pager aria-label="Topic navigation"></nav>
+<header><div class="eyebrow">University study guide · Lecture 4</div><span class="l4-badge">Theory</span><h1>Orchestration vs. Runner</h1></header>
+<nav aria-label="Table of contents"><h2>Table of contents</h2><ol><li><a href="#section-1">Four ways to describe the flow</a></li><li><a href="#section-2">Runner vs. Orchestration</a></li><li><a href="#section-3">Code preview <span class="extra-tag"><i aria-hidden="true"></i>Extra</span></a></li><li><a href="#self-check">Self-check</a></li><li><a href="#exam-summary">Exam summary</a></li></ol></nav>
+<section id="section-1"><h2>Four ways to describe the flow</h2>
+<div class="l4-grid"><div class="l4-card"><strong>Built-in workflow agents</strong><p>Predefined classes give a structured flow. SequentialAgent runs sub-agents in order. ParallelAgent runs them concurrently and aggregates their results.</p></div><div class="l4-card"><strong>LLM-driven dynamic routing</strong><p>The model reads input and current state to choose the next agent, sub-agent or tool.</p></div><div class="l4-card"><strong>Predictable pipelines</strong><p>A fixed flow such as fetch data, clean data, then summarize data is known in advance and auditable.</p></div><div class="l4-card"><strong>Adaptive behavior</strong><p>The model can choose a specialist or tool, or ask the user for more information.</p></div></div><div class="table-scroll" tabindex="0" role="region" aria-label="Study table"><table><thead><tr><th scope="col">Question</th><th scope="col">Predictable pipeline</th><th scope="col">Adaptive behavior</th></tr></thead><tbody><tr><td>Who decides?</td><td>The defined workflow.</td><td>The model at runtime.</td></tr>
+<tr><td>Path known in advance?</td><td>Yes.</td><td>It depends on input and state.</td></tr>
+<tr><td>Auditability</td><td>Fixed steps are easier to trace.</td><td>Trace the choices made at runtime.</td></tr>
+<tr><td>Flexibility</td><td>Follows the defined sequence.</td><td>Can change the next step.</td></tr>
+<tr><td>Example</td><td>Fetch → clean → summarize.</td><td>Route a request to a specialist.</td></tr></tbody></table></div>
+</section>
+<section id="section-2"><h2>Runner vs. Orchestration</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Study table"><table><thead><tr><th scope="col">Concept</th><th scope="col">Role</th></tr></thead><tbody><tr><td>Orchestration</td><td>The design or plan for how agents and tools interact. It dictates next steps through a workflow or dynamic routing.</td></tr>
+<tr><td>Runner</td><td>The execution engine. It controls flow, handles input and output, manages session state, processes Events and coordinates services.</td></tr></tbody></table></div><figure class="l4-figure"><svg class="study-svg" viewBox="0 0 360 182" role="img"><title>Orchestration decides, the Runner executes</title><rect x="25" y="4" width="310" height="40" rx="8" fill="#eff6ff" stroke="#2563eb"/><text x="180" y="29" text-anchor="middle" font-size="16" fill="#1f2933">Orchestration · plan</text><path d="M180 44 v10" stroke="#475569" stroke-width="2"/><path d="M175 51 l5 7 5 -7" fill="#475569"/><rect x="25" y="62" width="310" height="40" rx="8" fill="#eff6ff" stroke="#2563eb"/><text x="180" y="87" text-anchor="middle" font-size="16" fill="#1f2933">Runner · execution engine</text><path d="M180 102 v10" stroke="#475569" stroke-width="2"/><path d="M175 109 l5 7 5 -7" fill="#475569"/><rect x="25" y="120" width="310" height="40" rx="8" fill="#eff6ff" stroke="#2563eb"/><text x="180" y="145" text-anchor="middle" font-size="16" fill="#1f2933">Events, State and services</text></svg><figcaption>Orchestration decides, the Runner executes</figcaption></figure>
+</section>
+<section id="section-3"><h2>Code preview <span class="extra-tag"><i aria-hidden="true"></i>Extra</span></h2>
+<div class="comparison"><div><h3>Predictable pipeline</h3><pre class="study-code"><code># Predictable pipeline: no LLM decides the order
+from google.adk.agents import SequentialAgent
+root_agent = SequentialAgent(
+    name=&quot;pipeline&quot;,
+    sub_agents=[fetch_agent, clean_agent, summarize_agent],
+)</code></pre></div><div><h3>Adaptive routing</h3><pre class="study-code"><code># Adaptive: the LLM picks which sub-agent to hand over to
+from google.adk.agents import Agent
+root_agent = Agent(
+    name=&quot;router&quot;,
+    model=&quot;gemini-2.5-flash&quot;,
+    description=&quot;Routes requests to the right specialist.&quot;,
+    instruction=&quot;Hand grammar questions to grammar_agent and maths questions to maths_agent.&quot;,
+    sub_agents=[grammar_agent, maths_agent],
+)</code></pre></div></div><p>These previews assume the named sub-agents have already been defined. Workflow agents have no model or instruction of their own because they are not LLM agents. LoopAgent and custom workflow agents are covered in <a href="../lecture-6/01-overview.html">Lecture 6</a>.</p>
+</section>
+<p class="source">Lecture 4 · <a href="../../pdfs/26_IntelAg_04.pdf">Open lecture PDF</a></p>
+<section id="self-check"><h2>Self-check</h2>
+<details><summary>Which component executes the lifecycle?</summary><p>The Runner.</p></details>
+<details><summary>Which agent runs sub-agents one after another?</summary><p>SequentialAgent.</p></details>
+<details><summary>Why is a predictable pipeline easier to audit?</summary><p>Its steps and order are known in advance.</p></details>
+</section>
+<section id="exam-summary"><h2>Exam summary</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Lecture 4 exam summary"><table><thead><tr><th scope="col">Concept</th><th scope="col">Key fact</th></tr></thead><tbody><tr><td>Orchestration</td><td>Decides the flow.</td></tr>
+<tr><td>Runner</td><td>Executes the flow and processes Events and State.</td></tr>
+<tr><td>SequentialAgent</td><td>Runs sub-agents in a fixed order.</td></tr>
+<tr><td>Dynamic routing</td><td>The model chooses the next step from input and state.</td></tr></tbody></table></div>
+</section>
+<nav class="topic-pager" data-pager aria-label="More topic navigation"></nav>
+</main>
+</div>
+</body>
+</html>

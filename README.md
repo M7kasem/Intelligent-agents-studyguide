@@ -58,33 +58,28 @@
 
 ## Study guide website
 
-Open Website/index.html in a browser. The site works offline without a build step.
-For GitHub Pages, publish the repository so the PDF links at the project root
-remain available. The website entry point is Website/index.html.
+Open `index.html` in a browser. The site works offline without a build step.
+For GitHub Pages, publish the repository root.
 
 ### Folder structure
 
-    Website/
-      index.html
-      assets/
-        css/style.css
-        js/nav.js
-      pages/
-        lecture-1/
-        lecture-2/
-        lecture-3/
-        lecture-4/ through lecture-8/
-    26_IntelAg_*.pdf
+    index.html
+    assets/css/style.css
+    assets/js/
+    pages/lecture-N/
+    pdfs/
+    docs/LECTURES_CONTENT.md
+    docs/SITE_STRUCTURE.md
+    tools/check_site.py
+    templates/lecture-page.html
 
 ### Navigation and new pages
 
-1. Copy templates/lecture-page.html to Website/pages/lecture-N/ with a
-   numbered filename. Its asset paths are relative to that destination.
-2. Add the page path and title to the lecture's topics array in
-   Website/assets/js/lectures.js, in reading order. For a new lecture,
-   add a lecture object there and update the noscript links in
-   Website/index.html to match the first page of each lecture.
-3. Keep the table of contents links in sync with the section IDs.
-   The shared nav.js builds the menus and Previous/Next links.
-4. From the repository root, run python check_site.py to check links,
-   anchors, IDs and the lecture list.
+1. Copy `templates/lecture-page.html` to `pages/lecture-N/` with a numbered
+   filename. The template's asset paths are relative to that folder.
+2. Add the topic path and title to `assets/js/lectures.js` in reading order.
+   For a new lecture, add a lecture object and update the `noscript` links
+   in `index.html`.
+3. Keep contents links and section IDs in sync. PDF links from a topic page
+   use `../../pdfs/filename.pdf`.
+4. Run `python tools/check_site.py` from the repository root.

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project structure &amp; __init__.py · Agent Study Guide</title>
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script src="../../assets/js/lectures.js" defer></script>
+<script src="../../assets/js/nav.js" defer></script>
+
+</head>
+<body>
+<div id="site-top"></div>
+<div class="site-layout">
+<aside id="topic-sidebar"></aside>
+<main>
+<div id="mobile-topics"></div>
+<nav class="topic-pager" data-pager aria-label="Topic navigation"></nav>
+<header><div class="eyebrow">University study guide · Lecture 4</div><span class="l4-badge">Coding</span><h1>Project structure &amp; __init__.py</h1></header>
+<nav aria-label="Table of contents"><h2>Table of contents</h2><ol><li><a href="#section-1">One folder per agent</a></li><li><a href="#section-2">What __init__.py does</a></li><li><a href="#section-3">How adk web finds agents</a></li><li><a href="#self-check">Self-check</a></li><li><a href="#exam-summary">Exam summary</a></li></ol></nav>
+<section id="section-1"><h2>One folder per agent</h2>
+<p>Each agent lives in its own folder, a Python package. The lecture's example has two separate agents, each with its own initialization file, agent definition and configuration.</p><pre class="study-code"><code>mas/
+├── env/                  ← virtual environment (outside agents/)
+└── agents/               ← run `adk web` from HERE
+    ├── agent_grammar/
+    │   ├── __init__.py
+    │   ├── agent.py
+    │   └── .env
+    └── agent_maths/
+        ├── __init__.py
+        ├── agent.py
+        └── .env</code></pre><div class="table-scroll" tabindex="0" role="region" aria-label="Study table"><table><thead><tr><th scope="col">File</th><th scope="col">Purpose</th></tr></thead><tbody><tr><td><code>__init__.py</code></td><td>Imports the agent module when the package loads.</td></tr>
+<tr><td><code>agent.py</code></td><td>Defines the agent in a variable named <code>root_agent</code>. It can be an Agent or a workflow agent such as SequentialAgent.</td></tr>
+<tr><td><code>.env</code></td><td>Holds configuration for that agent's model and authentication.</td></tr></tbody></table></div>
+</section>
+<section id="section-2"><h2>What __init__.py does</h2>
+<pre class="study-code"><code>from . import agent</code></pre><div class="table-scroll" tabindex="0" role="region" aria-label="Study table"><table><thead><tr><th scope="col">Part</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td><code>from .</code></td><td>Use the current package.</td></tr>
+<tr><td><code>import agent</code></td><td>Import agent.py from this folder.</td></tr></tbody></table></div><p>The package entry point makes the agent definition available when the package loads. The import executes agent.py. If the import is missing or agent.py has a syntax error, ADK may be unable to load the agent.</p>
+</section>
+<section id="section-3"><h2>How adk web finds agents</h2>
+<figure class="l4-figure"><svg class="study-svg" viewBox="0 0 360 298" role="img"><title>Agent discovery from the parent folder</title><rect x="25" y="4" width="310" height="40" rx="8" fill="#eff6ff" stroke="#2563eb"/><text x="180" y="29" text-anchor="middle" font-size="16" fill="#1f2933">Current folder · agents/</text><path d="M180 44 v10" stroke="#475569" stroke-width="2"/><path d="M175 51 l5 7 5 -7" fill="#475569"/><rect x="25" y="62" width="310" height="40" rx="8" fill="#eff6ff" stroke="#2563eb"/><text x="180" y="87" text-anchor="middle" font-size="16" fill="#1f2933">Scan agent subfolders</text><path d="M180 102 v10" stroke="#475569" stroke-width="2"/><path d="M175 109 l5 7 5 -7" fill="#475569"/><rect x="25" y="120" width="310" height="40" rx="8" fill="#eff6ff" stroke="#2563eb"/><text x="180" y="145" text-anchor="middle" font-size="16" fill="#1f2933">Import each package</text><path d="M180 160 v10" stroke="#475569" stroke-width="2"/><path d="M175 167 l5 7 5 -7" fill="#475569"/><rect x="25" y="178" width="310" height="40" rx="8" fill="#eff6ff" stroke="#2563eb"/><text x="180" y="203" text-anchor="middle" font-size="16" fill="#1f2933">Read root_agent</text><path d="M180 218 v10" stroke="#475569" stroke-width="2"/><path d="M175 225 l5 7 5 -7" fill="#475569"/><rect x="25" y="236" width="310" height="40" rx="8" fill="#eff6ff" stroke="#2563eb"/><text x="180" y="261" text-anchor="middle" font-size="16" fill="#1f2933">Show agents in the dropdown</text></svg><figcaption>Agent discovery from the parent folder</figcaption></figure><div class="careful"><strong>Careful</strong> <span class="extra-tag"><i aria-hidden="true"></i>Extra</span><p>Run adk web from the parent of the agent folders, not from inside an individual agent folder. The virtual environment belongs outside agents/.</p></div><p>Two agent folders appear as two separate choices in the development UI. Sub-agents inside one root agent are a different arrangement. See <a href="../lecture-3/05-adk-multi-agent.html">the agent hierarchy in Lecture 3</a>.</p>
+</section>
+<p class="source">Lecture 4 · <a href="../../pdfs/26_IntelAg_04.pdf">Open lecture PDF</a></p>
+<section id="self-check"><h2>Self-check</h2>
+<details><summary>What variable does agent.py define?</summary><p>root_agent.</p></details>
+<details><summary>What does from . import agent do?</summary><p>Imports agent.py from the current package.</p></details>
+<details><summary>Where should you run adk web?</summary><p>In the folder containing the agent folders.</p></details>
+</section>
+<section id="exam-summary"><h2>Exam summary</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Lecture 4 exam summary"><table><thead><tr><th scope="col">Concept</th><th scope="col">Key fact</th></tr></thead><tbody><tr><td>Agent folder</td><td>A Python package with __init__.py, agent.py and .env.</td></tr>
+<tr><td>__init__.py</td><td>from . import agent</td></tr>
+<tr><td>agent.py</td><td>Defines root_agent.</td></tr>
+<tr><td>adk web</td><td>Run from the parent of the agent folders.</td></tr></tbody></table></div>
+</section>
+<nav class="topic-pager" data-pager aria-label="More topic navigation"></nav>
+</main>
+</div>
+</body>
+</html>

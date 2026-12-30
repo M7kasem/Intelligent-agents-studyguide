@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The four SDK components · Agent Study Guide</title>
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script src="../../assets/js/lectures.js" defer></script>
+<script src="../../assets/js/nav.js" defer></script>
+
+</head>
+<body>
+<div id="site-top"></div>
+<div class="site-layout">
+<aside id="topic-sidebar"></aside>
+<main>
+<div id="mobile-topics"></div>
+<nav class="topic-pager" data-pager aria-label="Topic navigation"></nav>
+<header><div class="eyebrow">University study guide · Lecture 4</div><span class="l4-badge">Theory</span><h1>The four SDK components</h1></header>
+<nav aria-label="Table of contents"><h2>Table of contents</h2><ol><li><a href="#section-1">Inside the agent runtime</a></li><li><a href="#section-2">Connect to Lecture 2</a></li><li><a href="#section-3">Component → where you see it in code</a></li><li><a href="#self-check">Self-check</a></li><li><a href="#exam-summary">Exam summary</a></li></ol></nav>
+<section id="section-1"><h2>Inside the agent runtime</h2>
+<p>Orchestration is the agent brain in the slide. It holds the profile, goals and instructions, short and long-term memory, and model-based reasoning and planning.</p>
+<figure class="l4-figure"><svg class="study-svg" viewBox="0 0 360 354" role="img"><title>End user exchanges a query and response with the agent runtime, which contains orchestration, models and tools</title><rect x="100" y="4" width="160" height="40" rx="8" fill="#eff6ff" stroke="#2563eb"/><text x="180" y="29" text-anchor="middle" font-size="16" fill="#1f2933">End user</text><path d="M155 44 V68 M205 68 V44" stroke="#475569" stroke-width="2" fill="none"/><path d="M150 63 L155 72 L160 63 M200 49 L205 40 L210 49" fill="#475569"/><text x="146" y="60" text-anchor="end" font-size="14">Query</text><text x="214" y="60" font-size="14">Response</text><rect x="8" y="74" width="344" height="276" rx="12" fill="#f8fafc" stroke="#475569"/><text x="180" y="98" text-anchor="middle" font-size="16">Agent runtime</text><g fill="#eff6ff" stroke="#2563eb"><rect x="24" y="108" width="312" height="82" rx="8"/><rect x="24" y="211" width="150" height="123" rx="8"/><rect x="186" y="211" width="150" height="123" rx="8"/></g><g text-anchor="middle" font-size="16" fill="#1f2933"><text x="180" y="133">Orchestration</text><text x="180" y="155">Goals, instructions, memory</text><text x="180" y="177">Reasoning and planning</text><text x="99" y="241">Models</text><text x="99" y="268">Reason, plan,</text><text x="99" y="290">respond</text><text x="261" y="241">Tools</text><text x="261" y="268">APIs, functions,</text><text x="261" y="290">data, agents</text></g><path d="M99 190 V211 M261 190 V211" stroke="#475569" stroke-width="2"/><path d="M94 195 L99 186 L104 195 M94 206 L99 215 L104 206 M256 195 L261 186 L266 195 M256 206 L261 215 L266 206" fill="#475569"/></svg><figcaption>The runtime executes the system when the end user sends a query.</figcaption></figure><div class="table-scroll" tabindex="0" role="region" aria-label="Study table"><table><thead><tr><th scope="col">Component</th><th scope="col">Role</th></tr></thead><tbody><tr><td>Models</td><td>Reason over goals, plan and generate responses. An agent can use multiple models.</td></tr>
+<tr><td>Tools</td><td>Fetch data and perform actions through APIs, functions, databases or other agents.</td></tr>
+<tr><td>Orchestration</td><td>Maintains memory and state, the planning approach, fetched data and tool access.</td></tr>
+<tr><td>Runtime</td><td>Executes the system when a user query invokes it.</td></tr></tbody></table></div>
+</section>
+<section id="section-2"><h2>Connect to Lecture 2</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Study table"><table><thead><tr><th scope="col">Lecture 2</th><th scope="col">SDK component</th></tr></thead><tbody><tr><td>Brain</td><td>Models</td></tr>
+<tr><td>Body</td><td>Tools</td></tr>
+<tr><td>Orchestration layer</td><td>Orchestration</td></tr>
+<tr><td>Guardrails</td><td>Callbacks can run checks at execution points.</td></tr></tbody></table></div><p>Review <a href="../lecture-2/02-agent-parts.html">agent parts</a> and <a href="../lecture-2/03-guardrails.html">guardrails</a>. Callback behavior is covered in depth in <a href="../lecture-5/01-overview.html">Lecture 5</a>.</p>
+</section>
+<section id="section-3"><h2>Component → where you see it in code</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Study table"><table><thead><tr><th scope="col">Component</th><th scope="col">In code</th></tr></thead><tbody><tr><td>Models</td><td><code>model=</code> in Agent(...), with authentication configured in .env.</td></tr>
+<tr><td>Tools</td><td><code>tools=[...]</code></td></tr>
+<tr><td>Orchestration</td><td><code>instruction</code>, <code>description</code>, <code>sub_agents</code>, <code>planner</code>, workflow agents and session state.</td></tr>
+<tr><td>Runtime</td><td><code>adk web</code>, <code>adk run</code>, <code>adk api_server</code> or Runner.</td></tr></tbody></table></div><p>Part B, the next pages, turns each component into real files and commands.</p>
+</section>
+<p class="source">Lecture 4 · <a href="../../pdfs/26_IntelAg_04.pdf">Open lecture PDF</a></p>
+<section id="self-check"><h2>Self-check</h2>
+<details><summary>Can one agent use multiple models?</summary><p>Yes. The lecture describes models as components an agent can use.</p></details>
+<details><summary>Where do you see tools in an Agent definition?</summary><p>In the tools list.</p></details>
+<details><summary>Which component executes the system?</summary><p>The runtime.</p></details>
+</section>
+<section id="exam-summary"><h2>Exam summary</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Lecture 4 exam summary"><table><thead><tr><th scope="col">Concept</th><th scope="col">Key fact</th></tr></thead><tbody><tr><td>Models</td><td>Reason, plan and generate responses.</td></tr>
+<tr><td>Tools</td><td>Fetch data and perform actions.</td></tr>
+<tr><td>Orchestration</td><td>Maintains state and plans access to tools.</td></tr>
+<tr><td>Runtime</td><td>Executes the system for a user query.</td></tr></tbody></table></div>
+</section>
+<nav class="topic-pager" data-pager aria-label="More topic navigation"></nav>
+</main>
+</div>
+</body>
+</html>

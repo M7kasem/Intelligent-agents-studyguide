@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Environment setup (venv + install) · Agent Study Guide</title>
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script src="../../assets/js/lectures.js" defer></script>
+<script src="../../assets/js/nav.js" defer></script>
+
+</head>
+<body>
+<div id="site-top"></div>
+<div class="site-layout">
+<aside id="topic-sidebar"></aside>
+<main>
+<div id="mobile-topics"></div>
+<nav class="topic-pager" data-pager aria-label="Topic navigation"></nav>
+<header><div class="eyebrow">University study guide · Lecture 4</div><span class="l4-badge">Coding</span><h1>Environment setup (venv + install)</h1></header>
+<nav aria-label="Table of contents"><h2>Table of contents</h2><ol><li><a href="#section-1">Set up a local environment</a></li><li><a href="#section-2">Activate on your system</a></li><li><a href="#section-3">Setup checklist</a></li><li><a href="#self-check">Self-check</a></li><li><a href="#exam-summary">Exam summary</a></li></ol></nav>
+<section id="section-1"><h2>Set up a local environment</h2>
+<p>A virtual environment isolates project dependencies so they do not conflict with other Python projects. The lecture uses Python 3.9+; check your version with <code>python -V</code>. Use the requirements for the ADK version you install.</p><div class="table-scroll" tabindex="0" role="region" aria-label="Local setup commands"><table><thead><tr><th scope="col">Step</th><th scope="col">Command</th><th scope="col">Why</th></tr></thead><tbody><tr><td>1. Open a terminal</td><td><code>cd ~/projects</code></td><td>Go to your projects folder.</td></tr>
+<tr><td>2. Create the environment</td><td><code>python3 -m venv .adk</code></td><td>Create an isolated Python environment named .adk.</td></tr>
+<tr><td>3. Activate</td><td><code>source .adk/bin/activate</code></td><td>Use the environment's Python and packages on Linux or macOS.</td></tr>
+<tr><td>4. Check Python</td><td><code>python -V</code></td><td>Check the Python version in the active environment.</td></tr>
+<tr><td>5. Install</td><td><code>pip install google-adk</code></td><td>Install the ADK package.</td></tr>
+<tr><td>6. Verify</td><td><code>pip show google-adk</code></td><td>Show the installed package information.</td></tr>
+<tr><td>7. Deactivate</td><td><code>deactivate</code></td><td>Leave the virtual environment when finished.</td></tr></tbody></table></div>
+</section>
+<section id="section-2"><h2>Activate on your system</h2>
+<div class="comparison"><div><h3>Linux / macOS</h3><pre class="study-code"><code>source .adk/bin/activate</code></pre></div><div><h3>Windows</h3><pre class="study-code"><code>.adk\Scripts\activate</code></pre></div></div><p>The terminal prompt may change to <code>(.adk) yourname@yourcomputer:~$</code> when the environment is active. On Windows, <code>python</code> or <code>py -m venv .adk</code> may be needed instead of <code>python3</code>.</p><p>You can also check the package with <code>pip list | grep google-adk</code> on systems with grep. The lecture's lab showed version 1.19.0. Installed versions can differ.</p><div class="careful"><strong>Careful</strong> <span class="extra-tag"><i aria-hidden="true"></i>Extra</span><p>The slides use .adk, the command table uses env, and the screenshot uses venv. The name can vary. Activate the same environment you created. Keep it next to the agent folders and exclude it with .gitignore.</p></div>
+</section>
+<section id="section-3"><h2>Setup checklist</h2>
+<ul class="checklist"><li>Open a terminal in your projects folder.</li><li>Create and activate the environment.</li><li>Check Python, install google-adk and verify it.</li><li>Keep the environment outside the folder containing agents.</li><li>Deactivate when finished.</li></ul><p>If <code>adk</code> is not found, check whether the environment is active and ADK is installed. <a href="../lecture-7/01-overview.html">Lecture 7</a> shows the Cloud Shell version. This page covers general local setup.</p>
+</section>
+<p class="source">Lecture 4 · <a href="../../pdfs/26_IntelAg_04.pdf">Open lecture PDF</a></p>
+<section id="self-check"><h2>Self-check</h2>
+<details><summary>Why create a virtual environment?</summary><p>To isolate dependencies and avoid conflicts.</p></details>
+<details><summary>How do you verify ADK is installed?</summary><p>Run pip show google-adk.</p></details>
+<details><summary>Does the environment have to be called .adk?</summary><p>No. Activate the same name you created.</p></details>
+</section>
+<section id="exam-summary"><h2>Exam summary</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Lecture 4 exam summary"><table><thead><tr><th scope="col">Concept</th><th scope="col">Key fact</th></tr></thead><tbody><tr><td>venv</td><td>Isolates Python dependencies.</td></tr>
+<tr><td>Activation</td><td>Uses the environment's Python and packages.</td></tr>
+<tr><td>Install</td><td>pip install google-adk</td></tr>
+<tr><td>Verify</td><td>pip show google-adk</td></tr>
+<tr><td>Deactivate</td><td>deactivate</td></tr></tbody></table></div>
+</section>
+<nav class="topic-pager" data-pager aria-label="More topic navigation"></nav>
+</main>
+</div>
+</body>
+</html>
